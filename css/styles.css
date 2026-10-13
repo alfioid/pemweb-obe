@@ -840,3 +840,93 @@ textarea.filter-input {
     background-color: #f7fafc;
   }
 }
+
+
+/* ==========================================================
+   TAMBAHAN STYLE UNTUK INTEGRASI REST API DI HALAMAN KOST
+   ========================================================== */
+
+.api-section-card {
+  margin-top: 24px;
+}
+
+.api-status-box {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.api-status-loading {
+  background-color: #ebf8ff;
+  color: #2b6cb0;
+  border-color: #bee3f8;
+}
+
+.api-status-success {
+  background-color: #d1fae5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.api-status-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.btn-retry {
+  padding: 8px 16px;
+  background-color: #e53e3e;
+  color: var(--color-white);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 16px;
+  display: none; /* Disembunyikan saat normal */
+  transition: background-color 0.2s;
+}
+
+.btn-retry:hover {
+  background-color: #c53030;
+}
+
+.vendor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.vendor-card {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.vendor-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.vendor-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.vendor-card p {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0;
+}

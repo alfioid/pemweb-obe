@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Toko Listrik Terang Jaya",
+    "email": "terang.jaya@example.com",
+    "address": { "city": "Tarakan - Perlengkapan Lampu & Kabel" }
+  },
+  {
+    "id": 2,
+    "name": "Servis AC & Pompa Air 'Dingin Sejuk'",
+    "email": "servis.ac@example.com",
+    "address": { "city": "Tarakan - Khusus Perbaikan Perawatan" }
+  },
+  {
+    "id": 3,
+    "name": "Depot Air Minum & Gas Berkah",
+    "email": "berkah.depot@example.com",
+    "address": { "city": "Tarakan - Suplai Harian Penghuni" }
+  }
+]

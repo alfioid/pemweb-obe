@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    initTabs();
+    initTabs(); // Tambahkan kembali inisialisasi tab di sini
     initFormHandlers();
 });
 
@@ -17,8 +17,8 @@ function initTabs() {
         tabPengaduan.classList.remove("active");
         tabPengaduan.setAttribute("aria-selected", "false");
 
-        panelPendaftaran.style.display = "block";
-        panelPengaduan.style.display = "none";
+        if (panelPendaftaran) panelPendaftaran.style.display = "block";
+        if (panelPengaduan) panelPengaduan.style.display = "none";
         clearAllErrors(document.getElementById("form-pendaftaran-sewa"));
     });
 
@@ -28,8 +28,8 @@ function initTabs() {
         tabPendaftaran.classList.remove("active");
         tabPendaftaran.setAttribute("aria-selected", "false");
 
-        panelPengaduan.style.display = "block";
-        panelPendaftaran.style.display = "none";
+        if (panelPengaduan) panelPengaduan.style.display = "block";
+        if (panelPendaftaran) panelPendaftaran.style.display = "none";
         clearAllErrors(document.getElementById("form-pengaduan-kendala"));
     });
 }
@@ -41,14 +41,14 @@ function initFormHandlers() {
     if (formPendaftaran) {
         formPendaftaran.addEventListener("submit", (e) => {
             e.preventDefault();
-            handleFormSubmit(formPendaftaran, "Pendaftaran sewa kamar berhasil dikirim!");
+            handleFormSubmit(formPendaftaran, "Data pendaftaran berhasil disimpan!");
         });
     }
 
     if (formPengaduan) {
         formPengaduan.addEventListener("submit", (e) => {
             e.preventDefault();
-            handleFormSubmit(formPengaduan, "Laporan kendala berhasil dikirim!");
+            handleFormSubmit(formPengaduan, "Data transaksi/kamar berhasil diperbarui!");
         });
     }
 }
@@ -58,13 +58,8 @@ function handleFormSubmit(formElement, successMsg) {
     const errors = validateForm(formElement);
 
     if (errors.length > 0) {
-        // Render Error Summary di Atas Form
         showErrorSummary(formElement, errors);
-
-        // Render Pesan Error Dekat Masing-Masing Field
         errors.forEach(err => showFieldError(err.element, err.message));
-
-        // Fokuskan Kursor ke Error Pertama
         errors[0].element.focus();
     } else {
         showSuccessSummary(formElement, successMsg);
@@ -78,36 +73,36 @@ function handleFormSubmit(formElement, successMsg) {
 function validateForm(formElement) {
     const errors = [];
 
-    // Aturan 1: Wajib diisi (Required Check)
+    // Aturan 1: Required Field Check
     const requiredInputs = formElement.querySelectorAll("[required]");
     requiredInputs.forEach(input => {
         if (input.type === "checkbox" && !input.checked) {
-            errors.push({ element: input, message: "Anda harus menyetujui persyaratan ini." });
+            errors.push({ element: input, message: "Anda harus mengonfirmasi persetujuan data." });
         } else if (input.type !== "checkbox" && !input.value.trim()) {
             const label = formElement.querySelector(`label[for="${input.id}"]`);
             const fieldName = label ? label.innerText.replace("*", "").trim() : "Bidang ini";
-            errors.push({ element: input, message: `${fieldName} tidak boleh kosong.` });
+            errors.push({ element: input, message: `${fieldName} wajib diisi.` });
         }
     });
 
-    // Aturan 2: Validasi Panjang Minimal Nama (Minimal 3 Karakter)
+    // Aturan 2: Minimal 3 Karakter Nama
     const namaInput = formElement.querySelector("#nama-penyewa, #nama-penghuni-lapor");
     if (namaInput && namaInput.value.trim() && namaInput.value.trim().length < 3) {
-        errors.push({ element: namaInput, message: "Nama terlalu pendek (minimal 3 karakter)." });
+        errors.push({ element: namaInput, message: "Nama minimal harus 3 karakter." });
     }
 
-    // Aturan 3: Validasi Format Email / Nomor Kontak
+    // Aturan 3: Format Validasi Email / Nomor HP
     const emailInput = formElement.querySelector("#email-penyewa");
     if (emailInput && emailInput.value.trim()) {
         const val = emailInput.value.trim();
         const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
         const isPhone = /^[0-9]{10,14}$/.test(val);
         if (!isEmail && !isPhone) {
-            errors.push({ element: emailInput, message: "Format harus berupa email valid atau nomor HP (10-14 digit angka)." });
+            errors.push({ element: emailInput, message: "Format kontak harus berupa email valid atau nomor HP (10-14 digit angka)." });
         }
     }
 
-    // Aturan 4: Validasi Durasi Sewa (Minimal 1 Bulan)
+    // Aturan 4: Minimal Durasi Sewa
     const durasiInput = formElement.querySelector("#durasi-sewa");
     if (durasiInput && durasiInput.value) {
         if (parseInt(durasiInput.value) < 1) {
@@ -115,14 +110,14 @@ function validateForm(formElement) {
         }
     }
 
-    // Aturan 5: Validasi Tanggal Tidak Boleh Masa Lalu
+    // Aturan 5: Validasi Tanggal
     const tglInput = formElement.querySelector("#tgl-masuk, #tgl-kejadian");
     if (tglInput && tglInput.value) {
         const inputDate = new Date(tglInput.value);
         const today = new Date();
         today.setHours(0,0,0,0);
         if (inputDate < today) {
-            errors.push({ element: tglInput, message: "Tanggal tidak boleh berada di masa lalu." });
+            errors.push({ element: tglInput, message: "Tanggal tidak boleh kurang dari hari ini." });
         }
     }
 
@@ -130,13 +125,15 @@ function validateForm(formElement) {
 }
 
 // ==========================================================
-// TAMPILKAN ERROR & FEEDBACK UI
+// AKSESIBILITAS & PESAN FEEDBACK UI
 // ==========================================================
 function showFieldError(element, message) {
     element.classList.add("input-error");
-    
-    // Buat/Tampilkan Pesan Error Tepat Dekat Field
+    element.setAttribute("aria-invalid", "true");
+
+    const errorId = `error-${element.id}`;
     const errorSpan = document.createElement("span");
+    errorSpan.id = errorId;
     errorSpan.className = "field-error-msg";
     errorSpan.style.color = "#e53e3e";
     errorSpan.style.fontSize = "12px";
@@ -144,6 +141,7 @@ function showFieldError(element, message) {
     errorSpan.style.display = "block";
     errorSpan.textContent = message;
 
+    element.setAttribute("aria-describedby", errorId);
     element.parentNode.appendChild(errorSpan);
 }
 
@@ -152,6 +150,8 @@ function showErrorSummary(formElement, errors) {
     if (!summaryBox) {
         summaryBox = document.createElement("div");
         summaryBox.className = "alert-box alert-error error-summary-box";
+        summaryBox.setAttribute("role", "alert");
+        summaryBox.setAttribute("aria-live", "polite");
         summaryBox.style.marginBottom = "16px";
         formElement.insertBefore(summaryBox, formElement.firstChild);
     }
@@ -159,7 +159,7 @@ function showErrorSummary(formElement, errors) {
     summaryBox.innerHTML = `
         <strong>Terdapat ${errors.length} kesalahan pada form:</strong>
         <ul style="margin-top: 6px; padding-left: 20px;">
-            ${errors.map(e => `<li>${e.message}</li>`).join('')}
+            ${errors.map(e => `<li><a href="#${e.element.id}" style="color: inherit;">${e.message}</a></li>`).join('')}
         </ul>
     `;
     summaryBox.style.display = "block";
@@ -170,6 +170,7 @@ function showSuccessSummary(formElement, message) {
     if (!summaryBox) {
         summaryBox = document.createElement("div");
         summaryBox.className = "alert-box alert-success error-summary-box";
+        summaryBox.setAttribute("role", "status");
         summaryBox.style.marginBottom = "16px";
         formElement.insertBefore(summaryBox, formElement.firstChild);
     }
@@ -188,5 +189,8 @@ function clearAllErrors(formElement) {
     fieldErrors.forEach(el => el.remove());
 
     const errorInputs = formElement.querySelectorAll(".input-error");
-    errorInputs.forEach(el => el.classList.remove("input-error"));
+    errorInputs.forEach(el => {
+        el.classList.remove("input-error");
+        el.removeAttribute("aria-invalid");
+    });
 }
