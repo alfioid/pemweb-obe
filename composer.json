@@ -1,0 +1,12 @@
+{
+    "name": "fin/pemweb-obe",
+    "authors": [
+        {
+            "name": "alfioid",
+            "email": "mnuralfian22@gmail.com"
+        }
+    ],
+    "require": {
+        "vlucas/phpdotenv": "^5.7"
+    }
+}

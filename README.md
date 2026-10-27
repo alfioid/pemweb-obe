@@ -86,3 +86,42 @@ Form ini dirancang sesuai standar aksesibilitas web W3C WCAG:
 4. **Ukuran Target Sentuh & Kontras Warna:**
    * Tombol dan bidang input memiliki ukuran yang memenuhi standar layar sentuh perangkat mobile.
    * Kontras warna antara teks dan latar belakang memenuhi standar minimum kecerahan.
+
+   # Dokumentasi Integrasi Data / API - Proyek Manajemen Kost
+
+- **Nama Fitur:** Rekomendasi Mitra & Perbaikan Kost (Lokal Mock API)
+- **Endpoint / Sumber Data:** `./data/vendor.json` (atau endpoint publik `https://jsonplaceholder.typicode.com/users`)
+- **HTTP Method:** `GET`
+- **HTTP Status Code yang Didukung:** 
+  - `200 OK` (Berhasil mengambil dan merender data JSON)
+  - `404 Not Found` / `500 Internal Server Error` (Ditangani melalui pengecekan `response.ok` dan dilempar ke blok `catch`)
+- **Format Struktur Data JSON Response:**
+  ```json
+  [
+    {
+      "id": 1,
+      "name": "Toko Listrik Terang Jaya",
+      "email": "terang.jaya@example.com",
+      "address": { "city": "Tarakan - Perlengkapan Lampu & Kabel" }
+    }
+  ]
+
+### Dokumentasi Backend REST API (Modul 9)
+
+**Base URL:** `http://localhost/pemweb-obe/api` (atau `http://localhost:8000/api`)
+
+| Endpoint | Method | Status Code | Content-Type | Deskripsi |
+| :--- | :---: | :---: | :---: | :--- |
+| `/health.php` | `GET` | `200 OK` | `application/json` | Memeriksa status kesehatan server backend PHP 8.4. |
+| `/alats.php` | `GET` | `200 OK` | `application/json` | Mengambil seluruh daftar inventaris alat fasilitas kost (Lampu LED, Kran Air, dll). |
+| `/alats.php` | `POST` | `201 Created` | `application/json` | Menambahkan data alat baru dengan input JSON yang telah tervalidasi. |
+| `/alats.php` | `POST` | `400 Bad Request` | `application/json` | Dikembalikan jika format body JSON rusak/syntax error atau bukan berupa object. |
+| `/alats.php` | `POST` | `415 Unsupported` | `application/json` | Dikembalikan oleh middleware jika header `Content-Type` bukan `application/json`. |
+| `/alats.php` | `POST` | `422 Unprocessable` | `application/json` | Dikembalikan jika nama kosong, nama > 100 karakter, atau jumlah < 0. |
+| `/alats.php` | `DELETE` | `405 Not Allowed` | `application/json` | Dikembalikan ketika memanggil HTTP Method yang belum didukung (misal: DELETE/PUT). |
+
+#### Konfigurasi Environment & Composer
+
+* **PHP Version:** PHP 8.4+
+* **Configuration Files:** `.env.example` (template), `.env` (lokal & disembunyikan via `.gitignore`)
+* **Dependency Validation:** `composer validate`

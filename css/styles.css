@@ -79,6 +79,13 @@ body {
   transition: all 0.2s ease;
 }
 
+.home-image {
+  width: 42px;
+  height: 42px;
+  padding: 3px;
+  background-color: transparent;
+}
+
 .menu-item:hover, 
 .menu-item.active {
   background-color: var(--color-white);
@@ -106,16 +113,28 @@ body {
   border-bottom: 1px solid #edf2f7;
 }
 
+.dashboard-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px 8px 8px;
+  background-color: var(--color-white);
+  border: 1px solid #edf2f7;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(45, 55, 72, 0.06);
+}
+
 .profile-avatar {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background-color: var(--color-secondary);
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
   color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
+  flex-shrink: 0;
 }
 
 .profile-info h4 {
