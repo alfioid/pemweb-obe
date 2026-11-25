@@ -125,3 +125,11 @@ Form ini dirancang sesuai standar aksesibilitas web W3C WCAG:
 * **PHP Version:** PHP 8.4+
 * **Configuration Files:** `.env.example` (template), `.env` (lokal & disembunyikan via `.gitignore`)
 * **Dependency Validation:** `composer validate`
+
+## Tema dan Data Bersama
+
+* Semua halaman utama memakai pola navigasi dan header yang sama seperti `index.html`.
+* Ubah token CSS di bagian `:root` pada `css/styles.css` untuk mengganti warna utama, warna status, font, radius, ukuran sidebar, jarak, dan bayangan.
+* Data kamar, penghuni, dan transaksi dikelola terpusat di `js/dataManager.js`, lalu disimpan pada `localStorage` browser dengan kunci `alfianKost.appState.v1`.
+* Perubahan dari formulir akan memperbarui dashboard, daftar kamar, direktori penghuni, dan ringkasan keuangan. Tab lain pada browser yang sama diberi tahu melalui event `storage`.
+* Penyimpanan ini khusus satu browser/perangkat; sinkronisasi antar pengguna atau perangkat memerlukan endpoint server dan database.

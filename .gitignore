@@ -1,3 +1,4 @@
 /vendor/
 .env
-api
+/storage/payment-proofs/*
+!/storage/payment-proofs/.htaccess
