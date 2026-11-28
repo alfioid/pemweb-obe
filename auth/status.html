@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Pendaftaran | Alfian Kost</title>
+    <link rel="stylesheet" href="../css/public.css">
+    <link rel="stylesheet" href="../css/public-portal.css">
+    <link rel="stylesheet" href="../css/public-portal-theme.css">
+    <link rel="stylesheet" href="../css/status.css">
+    <script src="../js/status.js" defer></script>
+</head>
+<body>
+    <header class="promo-navbar">
+        <div class="promo-container nav-container">
+            <a href="../index.html#home" class="promo-brand" aria-label="Alfian Kost, beranda">
+                <span class="brand-icon">⌂</span>
+                <span>Alfian Kost</span>
+            </a>
+            <a href="../index.html#login-user" class="btn-login">Masuk</a>
+        </div>
+    </header>
+
+    <main class="public-auth-view status-view">
+        <section class="public-auth-layout status-layout">
+            <div class="public-auth-story">
+                <span class="public-auth-eyebrow">PENDAFTARAN PENGHUNI</span>
+                <h1>Pantau pengajuan<br>hunian Anda.</h1>
+                <p>Pengelola akan meninjau pendaftaran dan pilihan kamar Anda. Status terbaru diperbarui otomatis.</p>
+                <div class="public-story-card">
+                    <span aria-hidden="true">✦</span>
+                    <div><strong>Proses yang transparan</strong><p>Anda dapat kembali ke halaman ini kapan saja untuk melihat keputusan pengelola.</p></div>
+                </div>
+                <a class="public-story-back" href="../index.html#home">← Kembali ke promosi kost</a>
+            </div>
+
+            <section class="public-auth-card status-card" aria-labelledby="status-heading">
+                <span class="public-auth-eyebrow">STATUS PENDAFTARAN</span>
+                <div class="status-indicator" id="status-indicator" aria-hidden="true">…</div>
+                <h2 id="status-heading">Memuat status pendaftaran</h2>
+                <p class="status-lead" id="status-lead" role="status">Mohon tunggu sebentar.</p>
+                <div class="status-details">
+                    <div><span>Nama</span><strong id="status-name">—</strong></div>
+                    <div><span>Email</span><strong id="status-email">—</strong></div>
+                    <div><span>Kamar diajukan</span><strong id="status-room">—</strong></div>
+                    <div><span>Tanggal pengajuan</span><strong id="status-date">—</strong></div>
+                    <div><span>Status</span><strong id="status-badge" class="status-badge">Memuat…</strong></div>
+                </div>
+                <div class="status-actions">
+                    <a class="public-submit" id="status-login-link" href="../index.html#login-user" hidden>Masuk ke akun <span aria-hidden="true">→</span></a>
+                    <button class="public-submit" id="status-refresh" type="button">Periksa status sekarang <span aria-hidden="true">↻</span></button>
+                </div>
+                <p class="public-auth-disclaimer" id="status-error" role="alert" hidden></p>
+            </section>
+        </section>
+    </main>
+
+    <footer class="promo-footer">
+        <div class="promo-container footer-container">
+            <a href="../index.html#home" class="promo-brand" aria-label="Alfian Kost, beranda"><span class="brand-icon">⌂</span><span>Alfian Kost</span></a>
+            <span class="footer-tagline">Ruang pribadi untuk keseharianmu</span>
+            <span class="footer-copy">Status pendaftaran · Alfian Kost</span>
+        </div>
+    </footer>
+</body>
+</html>

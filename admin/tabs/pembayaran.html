@@ -1,0 +1,14 @@
+<section class="admin-view" data-admin-view="pembayaran" hidden>
+                    <div class="admin-page-heading"><div><span class="admin-eyebrow">PEMBAYARAN SEWA</span><h1>Verifikasi pembayaran</h1><p>Tinjau konfirmasi pembayaran penghuni sebelum dicatat sebagai pemasukan.</p></div><span class="admin-status admin-status-amber"><span id="pending-payment-count">0</span> menunggu</span></div>
+    <section class="admin-panel qris-settings-panel">
+        <div class="admin-panel-heading"><div><span class="admin-eyebrow">PENGATURAN PEMBAYARAN</span><h2>Gambar QRIS penghuni</h2></div><span class="admin-detail-icon">▦</span></div>
+        <p class="admin-muted">Unggah atau ganti gambar QRIS yang ditampilkan pada halaman pembayaran penghuni. JPG, PNG, atau WEBP maksimal 5 MB.</p>
+        <div class="qris-admin-preview"><img id="qris-current-image" alt="Gambar QRIS saat ini" hidden><span id="qris-image-placeholder">Belum ada gambar QRIS yang diunggah.</span></div>
+        <form id="qris-settings-form" class="admin-form-grid">
+            <label class="admin-field admin-field-full"><span class="admin-field-label">Pilih gambar QRIS <span>*</span></span><input name="qris_image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+            <div class="admin-form-actions admin-field-full"><span>Perubahan langsung terlihat oleh penghuni.</span><button class="admin-btn admin-btn-primary" type="submit">Simpan gambar QRIS</button></div>
+        </form>
+    </section>
+                    <div class="admin-notice"><span>i</span><p>Setujui hanya setelah pembayaran benar-benar diterima. Persetujuan akan memperbarui status dan membuat transaksi pemasukan satu kali.</p></div>
+                    <section class="admin-panel admin-table-panel payment-review-panel"><div class="admin-table-wrap"><table><thead><tr><th>PENGHUNI</th><th>TAGIHAN</th><th>TANGGAL</th><th>METODE / CATATAN</th><th>NOMINAL</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="admin-payment-table"></tbody></table></div></section>
+                </section>

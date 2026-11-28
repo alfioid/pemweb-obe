@@ -1,0 +1,39 @@
+<section class="page-view" id="view-dashboard" data-view="dashboard">
+                    <div class="welcome-banner">
+                        <div class="welcome-copy">
+                            <span class="eyebrow">PORTAL PENGHUNI</span>
+                            <h1>Selamat datang, <span data-user-name>Budi Santoso</span> <span aria-hidden="true">✦</span></h1>
+                            <p>Kelola informasi hunian, pantau pembayaran, dan sampaikan kendala dengan mudah dari satu tempat.</p>
+                            <a class="button button-light" href="#pembayaran">Bayar sewa <span aria-hidden="true">→</span></a>
+                        </div>
+                        <div class="welcome-art" aria-hidden="true"><span class="art-sun"></span><span class="art-building">⌂</span><span class="art-plant">✳</span></div>
+                        <span class="banner-orb banner-orb-one" aria-hidden="true"></span><span class="banner-orb banner-orb-two" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="section-heading"><div><span class="eyebrow">RINGKASAN</span><h2>Informasi hunian Anda</h2></div><span class="muted-label" id="summary-period"></span></div>
+                    <div class="stats-grid">
+                        <article class="stat-card"><span class="stat-icon stat-icon-purple" aria-hidden="true">▦</span><div><p class="stat-label">Kamar</p><p class="stat-value">Nomor <span data-room>101</span></p></div></article>
+                        <article class="stat-card"><span class="stat-icon stat-icon-green" aria-hidden="true">Rp</span><div><p class="stat-label">Tagihan sewa</p><p class="stat-value" data-rent>Rp 1.500.000</p><p class="stat-note"><span class="status-dot"></span><span id="payment-status">Belum ada konfirmasi</span></p></div></article>
+                        <article class="stat-card"><span class="stat-icon stat-icon-amber" aria-hidden="true">⚑</span><div><p class="stat-label">Laporan aktif</p><p class="stat-value"><span id="active-reports">0</span> laporan</p><p class="stat-note">Perlu tindak lanjut</p></div></article>
+                    </div>
+
+                    <div class="content-grid dashboard-grid">
+                        <section class="panel room-panel">
+                            <div class="panel-heading"><div><span class="eyebrow">DETAIL SEWA</span><h2>Hunian saya</h2></div><span class="pill pill-success">● Aktif</span></div>
+                            <div class="room-highlight"><div class="room-illustration" aria-hidden="true">⌂</div><div><p class="room-number">Kamar <span data-room>101</span></p><p class="room-subtitle">Hunian aktif</p></div></div>
+                            <div class="detail-list">
+                                <div><span>Harga sewa bulanan</span><strong data-rent>Rp 1.500.000</strong></div>
+                                <div><span>Jatuh tempo berikutnya</span><strong id="due-date">1 Desember 2026</strong></div>
+                                <div><span>Fasilitas kamar</span><strong>AC, Wi-Fi, kamar mandi dalam</strong></div>
+                            </div>
+                            <div class="panel-actions"><a class="button button-primary" href="#pembayaran">Lihat tagihan <span aria-hidden="true">→</span></a><a class="text-link" href="#profil">Detail profil</a></div>
+                        </section>
+
+                        <section class="panel activity-panel">
+                            <div class="panel-heading"><div><span class="eyebrow">PEMANTAUAN</span><h2>Laporan terbaru</h2></div><a class="text-link" href="#laporan">Semua laporan <span aria-hidden="true">→</span></a></div>
+                            <div id="dashboard-latest-report" class="empty-state compact-empty"><span class="empty-icon" aria-hidden="true">✓</span><strong>Belum ada laporan</strong><p>Semua aman. Jika ada kendala, kirim laporan baru.</p><a class="text-link" href="#laporan">Buat laporan <span aria-hidden="true">→</span></a></div>
+                            <div class="quick-help"><span class="quick-help-icon" aria-hidden="true">i</span><p><strong>Perlu bantuan cepat?</strong><br>Laporkan kendala fasilitas agar pengelola dapat menindaklanjuti.</p><a href="#laporan" aria-label="Buat laporan">→</a></div>
+                        </section>
+                    </div>
+                    <p class="prototype-note">Data dashboard dan aktivitas dimuat langsung dari database kost.</p>
+                </section>

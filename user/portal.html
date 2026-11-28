@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Penghuni | Alfian Kost</title>
+    <link rel="stylesheet" href="../css/user-portal.css">
+    <link rel="stylesheet" href="../css/portal-images.css">
+    <link rel="stylesheet" href="../css/password-controls.css">
+    <script type="module" src="../js/user-portal-db.js"></script>
+</head>
+<body>
+    <div class="portal-shell">
+        <aside class="sidebar" aria-label="Navigasi portal penghuni">
+            <a class="brand" href="#dashboard" aria-label="Alfian Kost, beranda">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span class="brand-copy"><strong>Alfian Kost</strong><small>Portal penghuni</small></span>
+            </a>
+
+            <p class="nav-caption">MENU UTAMA</p>
+            <nav class="main-nav">
+                <a class="nav-link is-active" href="#dashboard" data-view-link="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Dashboard</a>
+                <a class="nav-link" href="#profil" data-view-link="profil"><span class="nav-icon" aria-hidden="true">◉</span>Profil saya</a>
+                <a class="nav-link" href="#edit-profil" data-view-link="edit-profil"><span class="nav-icon" aria-hidden="true">✎</span>Edit informasi</a>
+                <a class="nav-link" href="#password" data-view-link="password"><span class="nav-icon" aria-hidden="true">⌑</span>Keamanan akun</a>
+                <a class="nav-link" href="#pembayaran" data-view-link="pembayaran"><span class="nav-icon" aria-hidden="true">▣</span>Pembayaran</a>
+                <a class="nav-link" href="#laporan" data-view-link="laporan"><span class="nav-icon" aria-hidden="true">⚑</span>Laporan masalah</a>
+                <a class="nav-link" href="../auth/logout.php" title="Keluar"><span class="nav-icon" aria-hidden="true">↪</span>Keluar</a>
+            </nav>
+
+            <div class="sidebar-help">
+                <span class="help-icon" aria-hidden="true">✦</span>
+                <strong>Butuh bantuan?</strong>
+                <p>Hubungi pengelola jika ada kendala terkait akun atau hunian Anda.</p>
+                <a href="mailto:pengelola@alfiankost.test">Hubungi pengelola <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="sidebar-footer">© 2026 Alfian Kost</div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">A</span><strong>Alfian Kost</strong></div>
+                <div class="breadcrumb"><span>Portal Penghuni</span><span aria-hidden="true">/</span><strong id="breadcrumb-title">Dashboard</strong></div>
+                <div class="topbar-right">
+                    <span class="room-chip"><span aria-hidden="true">▦</span> Kamar <span data-room>101</span></span>
+                    <time id="today-date"></time>
+                    <a class="top-avatar" href="#profil" data-user-initials aria-label="Buka profil">BS</a>
+                </div>
+            </header>
+
+            <div id="portal-tab-content" class="page-content" aria-live="polite"></div>
+        </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

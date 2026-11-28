@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Admin | Alfian Kost</title>
+    <link rel="stylesheet" href="../css/admin-portal.css">
+    <link rel="stylesheet" href="../css/portal-images.css">
+    <link rel="stylesheet" href="../css/password-controls.css">
+    <link rel="modulepreload" href="../js/admin-portal/shared.js">
+    <link rel="modulepreload" href="../js/admin-portal/tabs/dashboard.js">
+    <script type="module" src="../js/admin-portal-db.js"></script>
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="admin-sidebar" aria-label="Navigasi admin">
+            <a class="admin-brand" href="#dashboard"><span class="admin-brand-mark">A</span><span><strong>Alfian Kost</strong><small>Panel pengelola</small></span></a>
+            <p class="admin-nav-caption">MENU UTAMA</p>
+            <nav class="admin-nav">
+                <a class="admin-nav-link is-active" href="#dashboard" data-admin-link="dashboard"><span>⌂</span>Dashboard</a>
+                <a class="admin-nav-link" href="#penghuni" data-admin-link="penghuni"><span>♙</span>Data penghuni</a>
+                <a class="admin-nav-link" href="#verifikasi" data-admin-link="verifikasi"><span>✓</span>Verifikasi akun <b class="nav-count" id="pending-nav-count">2</b></a>
+                <a class="admin-nav-link" href="#kamar" data-admin-link="kamar"><span>▦</span>Manajemen kamar</a>
+                <a class="admin-nav-link" href="#tambah-kamar" data-admin-link="tambah-kamar"><span>＋</span>Tambah kamar</a>
+                <a class="admin-nav-link" href="#fasilitas" data-admin-link="fasilitas"><span>✦</span>Fasilitas kamar</a>
+                <a class="admin-nav-link" href="#laporan" data-admin-link="laporan"><span>⚑</span>Pelaporan masalah <b class="nav-count nav-count-muted" id="reports-nav-count">2</b></a>
+                <a class="admin-nav-link" href="#pembayaran" data-admin-link="pembayaran"><span>▣</span>Verifikasi pembayaran <b class="nav-count nav-count-muted" id="payments-nav-count">0</b></a>
+                <a class="admin-nav-link" href="#keuangan" data-admin-link="keuangan"><span>Rp</span>Keuangan</a>
+                <a class="admin-nav-link" href="#password" data-admin-link="password"><span>⌑</span>Keamanan akun</a>
+            </nav>
+            <div class="admin-sidebar-help"><span>✦</span><strong>Ruang kelola</strong><p>Kelola operasional kost Anda dengan lebih tertata.</p></div>
+            <a class="admin-logout" href="../auth/logout.php"><span>↪</span>Keluar</a>
+            <small class="admin-sidebar-copy">© 2026 Alfian Kost</small>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <div class="admin-mobile-brand"><span class="admin-brand-mark">A</span><strong>Alfian Kost</strong></div>
+                <div class="admin-breadcrumb"><span>Panel pengelola</span><span>/</span><strong id="admin-page-title">Dashboard</strong></div>
+                <div class="admin-top-user"><time id="admin-today"></time><a class="admin-avatar" href="../auth/logout.php" aria-label="Keluar dari akun admin" title="Keluar">AF</a></div>
+            </header>
+
+            <div class="admin-content">
+                <div id="admin-tab-content" class="admin-tab-content">
+                    <section class="admin-view" data-admin-view="dashboard" hidden>
+                        <div class="admin-hero"><div><span class="admin-eyebrow">PANEL PENGELOLA</span><h1>Selamat datang, Admin <span>✦</span></h1><p>Pantau aktivitas kost dan kelola kebutuhan penghuni dalam satu tempat.</p><a class="admin-btn admin-btn-light" href="#verifikasi">Tinjau pendaftaran <span>→</span></a></div><div class="hero-house" aria-hidden="true"><span>⌂</span><i></i><b></b></div></div>
+                        <div class="admin-section-heading"><div><span class="admin-eyebrow">RINGKASAN</span><h2>Ikhtisar operasional</h2></div><span id="admin-period" class="admin-muted"></span></div>
+                        <div class="admin-stat-grid">
+                            <article class="admin-stat"><span class="admin-stat-icon purple">♙</span><div><small>Penghuni aktif</small><strong id="stat-residents">0</strong><span>Data penghuni terdaftar</span></div></article>
+                            <article class="admin-stat"><span class="admin-stat-icon green">▦</span><div><small>Kamar terisi</small><strong><span id="stat-occupied">0</span><em> / <span id="stat-rooms">0</span></em></strong><span><span id="stat-vacant">0</span> kamar tersedia</span></div></article>
+                            <article class="admin-stat"><span class="admin-stat-icon amber">✓</span><div><small>Menunggu verifikasi</small><strong id="stat-pending">0</strong><span>Perlu ditinjau</span></div></article>
+                            <article class="admin-stat"><span class="admin-stat-icon blue">Rp</span><div><small>Pemasukan bulan ini</small><strong id="stat-income">Rp 0</strong><span>Transaksi tercatat</span></div></article>
+                        </div>
+                        <div class="admin-grid-two dashboard-panels">
+                            <section class="admin-panel"><div class="admin-panel-heading"><div><span class="admin-eyebrow">TINDAKAN</span><h2>Pendaftaran penghuni</h2></div><a class="admin-text-link" href="#verifikasi">Lihat semua →</a></div><div id="dashboard-pending" class="admin-mini-list"></div></section>
+                            <section class="admin-panel"><div class="admin-panel-heading"><div><span class="admin-eyebrow">PEMANTAUAN</span><h2>Laporan masalah</h2></div><a class="admin-text-link" href="#laporan">Buka laporan →</a></div><div id="dashboard-reports" class="admin-mini-list"></div></section>
+                        </div>
+                        <div class="admin-notice"><span>i</span><p><strong>Data tersambung ke database.</strong> Perubahan kamar, verifikasi, laporan, pembayaran, keamanan akun, dan transaksi tersimpan pada database aplikasi.</p></div>
+                    </section>
+                </div>
+            </div>
+            <footer class="admin-footer"><span>Alfian Kost · Panel pengelola</span><span>Terhubung ke database aplikasi</span></footer>
+        </main>
+    </div>
+    <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

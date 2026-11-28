@@ -1,0 +1,29 @@
+<section class="page-view" id="view-pembayaran" data-view="pembayaran" hidden>
+                    <div class="page-heading"><div><span class="eyebrow">TAGIHAN HUNIAN</span><h1>Pembayaran sewa</h1><p>Periksa tagihan dan simpan konfirmasi pembayaran sewa.</p></div><span class="pill pill-warning" id="invoice-status">● Menunggu pembayaran</span></div>
+                    <div class="content-grid payment-grid">
+                        <div class="stacked-panels">
+                            <section class="panel">
+                                <div class="panel-heading"><div><span class="eyebrow">TAGIHAN BULANAN</span><h2>Rincian pembayaran</h2></div><span class="invoice-icon" aria-hidden="true">▤</span></div>
+                                <div class="invoice-number"><span>Nomor tagihan</span><strong id="invoice-number">AK-2026-101-11</strong></div>
+                                <div class="detail-list invoice-details"><div><span>Nama penghuni</span><strong data-user-name>Budi Santoso</strong></div><div><span>Kamar</span><strong>Kamar <span data-room>101</span></strong></div><div><span>Periode sewa</span><strong id="invoice-period"></strong></div><div><span>Biaya admin</span><strong class="text-success">Gratis</strong></div></div>
+                                <div class="invoice-total"><span>Total pembayaran</span><strong data-rent>Rp 1.500.000</strong></div>
+                            </section>
+                            <section class="panel">
+                                <div class="panel-heading"><div><span class="eyebrow">KONFIRMASI</span><h2>Catat pembayaran</h2></div></div>
+                                <div class="notice notice-info"><span aria-hidden="true">i</span><p>Konfirmasi disimpan ke database dengan status menunggu verifikasi pengelola. Ini bukan proses pembayaran otomatis.</p></div>
+                                <form id="payment-form" class="form-grid" novalidate>
+                                    <label class="field"><span class="field-label">Tanggal pembayaran <span class="required-mark">*</span></span><input name="date" type="date" required></label>
+                                    <label class="field">Metode pembayaran<select name="method"><option>QRIS</option><option>Transfer bank</option><option>Tunai</option></select></label>
+                                    <label class="field field-full">Catatan / nomor referensi<input name="reference" type="text" placeholder="Opsional"></label>
+                                    <label class="field field-full"><span class="field-label">Foto bukti transfer <span class="required-mark" id="proof-required-mark">*</span></span><input name="proof" type="file" accept="image/jpeg,image/png,image/webp" required><small class="field-hint">Unggah foto JPG, PNG, atau WEBP maksimal 5 MB. Wajib untuk QRIS dan transfer bank.</small></label>
+                                    <div class="form-footer field-full"><span></span><button class="button button-primary" type="submit">Simpan konfirmasi <span aria-hidden="true">→</span></button></div>
+                                </form>
+                            </section>
+                        </div>
+                        <aside class="payment-aside">
+                            <section class="payment-card"><span class="payment-card-label">METODE PEMBAYARAN</span><div class="qris-wordmark">QR<span>IS</span></div><div class="payment-divider"></div><strong>ALFIAN KOST</strong><p>Pembayaran sewa kamar</p><div class="amount-box"><span>Jumlah tagihan</span><strong data-rent>Rp 1.500.000</strong></div><div class="qris-code-wrap"><img id="qris-code-image" alt="Kode QRIS pembayaran Alfian Kost" hidden><div id="qris-code-placeholder" class="qris-placeholder">Kode QRIS belum tersedia.<br>Silakan hubungi pengelola.</div></div></section>
+                            <section class="panel payment-guide"><h2>Langkah pembayaran</h2><ol><li>Lakukan pembayaran ke pengelola menggunakan metode yang disepakati.</li><li>Masukkan tanggal dan metode pembayaran di formulir.</li><li>Unggah foto bukti transfer agar dapat diverifikasi pengelola.</li><li>Simpan konfirmasi pembayaran.</li></ol></section>
+                        </aside>
+                    </div>
+                    <section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">AKTIVITAS</span><h2>Riwayat pembayaran</h2></div><span class="muted-label" id="payment-count">0 transaksi</span></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Periode</th><th>Metode</th><th>Referensi</th><th>Nominal</th><th>Status</th></tr></thead><tbody id="payment-history"><tr><td class="table-empty" colspan="6">Belum ada konfirmasi pembayaran.</td></tr></tbody></table></div></section>
+                </section>

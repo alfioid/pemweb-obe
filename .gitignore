@@ -1,3 +1,14 @@
 /vendor/
+/.venv/
 .env
-api
+.env.*
+!.env.example
+/storage/payment-proofs/*
+!/storage/payment-proofs/.htaccess
+/storage/room-images/*
+!/storage/room-images/.htaccess
+/storage/report-images/*
+!/storage/report-images/.htaccess
+/storage/qris/*
+!/storage/qris/.htaccess
+/audit/*.html

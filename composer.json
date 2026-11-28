@@ -1,11 +1,7 @@
 {
-    "name": "fin/pemweb-obe",
-    "authors": [
-        {
-            "name": "alfioid",
-            "email": "mnuralfian22@gmail.com"
-        }
-    ],
+    "name": "alfioid/pemweb-obe",
+    "description": "Aplikasi pengelolaan kost Alfian Kost",
+    "type": "project",
     "require": {
         "vlucas/phpdotenv": "^5.7"
     }

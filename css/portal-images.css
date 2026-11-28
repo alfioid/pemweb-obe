@@ -1,0 +1,39 @@
+.image-preview-wrap {
+    overflow: hidden;
+    max-width: 420px;
+    border: 1px solid #ececf3;
+    border-radius: 9px;
+    background: #fafafd;
+}
+
+.image-preview-wrap img,
+.report-photo,
+.admin-room-photo {
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.report-photo-link {
+    display: block;
+    width: min(100%, 360px);
+    margin: 10px 0;
+}
+
+.admin-room-photo {
+    max-height: 150px;
+    margin-bottom: 12px;
+}
+
+.admin-field-hint {
+    color: #9292a2;
+    font-size: 8px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.image-preview-wrap[hidden] {
+    display: none !important;
+}

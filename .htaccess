@@ -1,0 +1,18 @@
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)(\.git|\.venv)(/|$) - [F,NC,L]
+    RewriteRule ^(config|includes|database|tests|audit|vendor|storage)(/|$) - [F,NC,L]
+</IfModule>
+
+<FilesMatch "^(?:\.env(?:\..*)?|\.gitignore|composer\.(?:json|lock)|phpunit\.xml|README\.md|AI_USAGE_LOG\.md|TEST_PLAN\.md)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_filter.c>
+    <IfModule mod_deflate.c>
+        AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+    </IfModule>
+</IfModule>

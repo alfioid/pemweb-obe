@@ -1,127 +1,89 @@
-# Peraktikum Pemrograman Web
-## Identitas Mata Kuliah
-* Nama : Muhammad Nur Alfian
-* Program Studi : Teknik Komputer 
-* Institude : Universitas Borneo Tarakan
-* Mata Kuliah  : Pemrograman Web
+# Praktikum Pemrograman Web
 
+## Identitas Mata Kuliah
+
+- **Nama:** Muhammad Nur Alfian
+- **Program Studi:** Teknik Komputer
+- **Institusi:** Universitas Borneo Tarakan
+- **Mata kuliah:** Pemrograman Web
 
 ## Deskripsi Proyek
-Proyek ini berisikan judul dengan tulisan "Peraktikum Pemrograman WEb" dan paragraf yang berisi "Repository awal OBE."
 
-## Teknologi 
-* HTML
-* Laragon 5
-* git/github
+**Alfian Kost** adalah aplikasi pengelolaan kost yang menyediakan katalog kamar publik, pendaftaran penghuni, portal penghuni, dan panel admin. Frontend dibuat dengan HTML, CSS, dan JavaScript modules; backend menggunakan PHP dan MySQL/MariaDB.
 
-## Cara menjalankan Program
-1. Jalankan Laragon 5, klik `Start All`, lalu buka `http://localhost` untuk memastikan Apache berjalan.
-2. Pastikan direktori repository "pemweb-obe" disimpan ke direktory C:\laragon\www
-3. Kemudian Akses halaman melalui `http://localhost/pemweb-obe/
+## Teknologi
 
-## Modul 2
-Pada halaman website ini sudah terdapat beberapa struktur dasar HTML, seperti head dan body. Pada bagian body, terdapat header yang berfungsi sebagai judul halaman dan dilengkapi dengan navigation (nav) untuk mengarahkan pengguna ke bagian atau bab yang dipilih.
+- HTML, CSS, dan JavaScript modules
+- PHP 8.1+
+- MySQL 5.7+ atau MariaDB 10.3+
+- Apache 2.4 melalui Laragon
+- Composer 2
 
+## Menjalankan Program
 
-## Checklist aksesibilitas dasar
-| Parameter |	Implementasi pada Kode | Status |
-| -- | -- | -- |
-| lang |	Menggunakan <html lang="id"> untuk bahasa Indonesia. |	✓ |
-| Heading |	Terstruktur runtut: 1x h1, 3x h2, dan h3 (tidak melompat). |	✓ |
-| alt |	Gambar memiliki deskripsi jelas, ikon dekoratif memakai alt="". |	✓ |
-| Label Form |	Setiap input terhubung dengan <label> via atribut for dan id. |	✓ |
-| Teks Link |	Tautan deskriptif (misal: "Alur Layanan", bukan "klik di sini"). |	✓ |
-| Keyboard |	Bisa dinavigasi pakai tombol Tab dan ada tombol skip link. |	✓ |
+1. Letakkan repository di document root Apache, misalnya `C:\laragon\www\pemweb-obe`.
+2. Jalankan Apache dan MySQL melalui Laragon.
+3. Siapkan database dan kredensial lokal dengan menyalin `.env.example` menjadi `.env`, lalu sesuaikan nilainya.
+4. Pasang dependensi PHP dengan `composer install`.
+5. Untuk database baru, impor `database/schema.sql`. Untuk database lama, buat backup dan jalankan migrasi sesuai urutan pada [database/README.md](database/README.md). Jangan menjalankan migrasi setelah mengimpor skema baru.
+6. Buat akun admin awal mengikuti panduan di [database/README.md](database/README.md).
+7. Buka `http://localhost/pemweb-obe/`. Jangan membuka halaman melalui `file://`.
 
+Panduan konfigurasi, kredensial database, migrasi, dan deployment tersedia di [database/README.md](database/README.md).
 
----
+## Modul 2: Struktur HTML dan Navigasi
 
-### Catatan Keputusan Desain
+Halaman menggunakan struktur HTML seperti `head` dan `body`. Bagian `body` memiliki header dan navigasi untuk menuju bagian halaman, serta konten utama yang disusun dengan elemen semantik dan heading.
 
-**1. Tata Letak (Grid & Flexbox)**
+## Catatan Desain
 
-* **Keputusan:** Menggunakan **CSS Grid** untuk membagi halaman menjadi 2 kolom dan **Flexbox** untuk merapikan isi di dalam kartu (*card*) serta navigasi header.
-* **Alasan:** Agar tampilan rapi, seimbang antara gambar di satu sisi dan informasi di sisi lainnya, serta otomatis berubah menjadi 1 kolom yang menumpuk saat dibuka di HP (Mobile-first).
+1. **Grid dan Flexbox:** CSS Grid digunakan untuk tata letak bagian seperti hero dan daftar kartu; Flexbox merapikan navigasi dan isi komponen. Tata letak menyesuaikan ukuran layar.
+2. **Variabel CSS:** token warna, tipografi, radius, dan bayangan disimpan di `:root` pada `css/public.css` agar tema lebih mudah dirawat.
+3. **Komponen berulang:** kelas CSS digunakan kembali untuk tombol, kartu, formulir, dan elemen antarmuka lain.
+4. **Fokus keyboard:** gaya `:focus-visible` membantu pengguna melihat elemen yang sedang dipilih dengan keyboard.
+5. **Gambar responsif:** foto menggunakan ukuran dan pemotongan yang sesuai komponen; aturan responsif membantu mencegah tampilan meluber pada layar kecil.
 
-**2. Warna & Ukuran (`:root`)**
+## Aksesibilitas Dasar
 
-* **Keputusan:** Menyimpan semua warna dasar, *margin*, dan *padding* ke dalam variabel `:root`.
-* **Alasan:** Memudahkan perubahan warna atau tema web di kemudian hari secara instan tanpa perlu mengubah ratusan baris kode satu per satu.
+Penerapan yang tersedia di halaman-halaman aplikasi meliputi:
 
-**3. Komponen Berulang (Reusable)**
+| Aspek | Implementasi |
+| --- | --- |
+| Bahasa dokumen | Halaman HTML utama menggunakan `<html lang="id">`. |
+| Gambar | Foto konten memiliki teks alternatif; ikon dekoratif disembunyikan dari teknologi bantu. |
+| Label form | Kontrol form diberi konteks melalui elemen `<label>` yang membungkus atau terkait dengan input. |
+| Tautan dan navigasi | Tautan menggunakan tujuan yang bermakna, misalnya menuju bagian kamar, pendaftaran, atau login. |
+| Keyboard | Beberapa elemen interaktif memiliki indikator `:focus-visible`. |
+| Status dinamis | Informasi ketersediaan kamar dan notifikasi portal menggunakan `aria-live="polite"` atau `role="status"`. |
 
-* **Keputusan:** Membuat kelas CSS khusus yang bisa dipakai berulang kali, seperti `.card` (kotak informasi) dan `.btn` (tombol).
-* **Alasan:** Menghemat penulisan kode CSS agar tidak berulang-ulang (*efisiensi kode*).
+Form menggunakan semantik HTML seperti `required`, tipe input yang sesuai, dan label yang dapat dibaca teknologi bantu. Penerapan ARIA disesuaikan dengan kebutuhan komponen; `aria-required`, `aria-describedby`, dan pola tab ARIA tidak digunakan secara menyeluruh. Skip link dan kepatuhan WCAG belum diklaim sebagai hasil audit formal.
 
-**4. Aksesibilitas (`:focus-visible`)**
+## Form dan Fungsi Aplikasi
 
-* **Keputusan:** Menambahkan efek garis luar (*outline*) tebal saat tombol atau link ditekan menggunakan tombol `Tab` keyboard.
-* **Alasan:** Memudahkan navigasi bagi pengguna yang tidak menggunakan *mouse*.
+- **Pendaftaran sewa kamar:** calon penghuni membuat akun, memilih kamar yang tersedia, dan mengisi tanggal mulai menempati.
+- **Laporan kendala:** penghuni aktif dapat mengirim laporan mengenai masalah kost, memilih kategori dan urgensi, serta melampirkan foto.
+- **Portal penghuni dan admin:** menyediakan fungsi pengelolaan profil, pembayaran, kamar, penghuni, fasilitas, laporan, dan data terkait lainnya sesuai peran akun.
 
-**5. Responsif Gambar & Tabel**
+## Integrasi Data dan REST API
 
-* **Keputusan:** Menggunakan `object-fit: cover` pada gambar dan `overflow-x: auto` pada tabel.
-* **Alasan:** Mencegah gambar terlihat gepeng serta menjaga tabel agar tidak merusak/melebarkan tampilan layar HP saat di-scroll.
+Aplikasi memakai API PHP dan database MySQL/MariaDB. Katalog kamar tidak mengambil data dari `data/vendor.json` atau JSONPlaceholder; data kamar berasal dari database melalui endpoint lokal.
 
+| Endpoint | Method | Respons utama | Deskripsi |
+| --- | :---: | --- | --- |
+| `/api/health.php` | `GET` | `200 OK`, `application/json` | Memeriksa bahwa endpoint backend dapat dijangkau. |
+| `/api/public-kamar.php` | `GET` | `200 OK`, `application/json` | Mengambil ringkasan serta kamar tersedia untuk katalog publik. Method selain `GET` menghasilkan `405 Method Not Allowed`; kegagalan database menghasilkan `500 Internal Server Error`. |
+| `/api/portal.php` | Sesuai aksi portal | JSON atau data gambar | API portal untuk operasi penghuni/admin dan penyajian gambar. Operasi memerlukan sesi serta otorisasi yang sesuai; beberapa perubahan juga memerlukan token CSRF. |
 
-## Latihan Praktikum A: Accessible Form Proyek
+Gunakan base URL sesuai lokasi instalasi, misalnya `http://localhost/pemweb-obe/api`. Endpoint `/api/alats.php` dan fitur rekomendasi mitra berbasis `vendor.json` tidak tersedia pada versi repository ini.
 
-### 1. Tujuan Form
-Modul form ini dibangun untuk memfasilitasi dua fungsi utama pada sistem Manajemen Kost Modern:
-* **Pendaftaran Sewa Kamar:** Memungkinkan calon penyewa mendaftar, memilih kamar, menentukan durasi sewa, serta jadwal tanggal mulai masuk.
-* **Pengaduan Kendala / Laporan:** Memungkinkan penghuni aktif menyampaikan keluhan atau gangguan fasilitas (listrik, air, kebersihan, keamanan) secara mandiri.
+## Struktur Aplikasi
 
----
+- `index.html`, `auth/`, `admin/`, `user/`: halaman publik, autentikasi, dan portal.
+- `api/`: endpoint backend PHP.
+- `css/`, `js/`, `gambar/`: gaya, modul JavaScript, dan aset gambar.
+- `config/`, `includes/`: konfigurasi serta helper backend.
+- `database/`: skema, migrasi, dan panduan penyiapan.
+- `storage/`: unggahan runtime seperti bukti pembayaran, QRIS, foto laporan, dan foto kamar.
+- `admin/portal.html` dan `user/portal.html` adalah shell portal; konten tab dimuat dari `admin/tabs/` atau `user/tabs/` oleh modul di `js/admin-portal/tabs/` atau `js/user-portal/tabs/`.
 
-### 2. Catatan Aksesibilitas (Accessibility / A11y)
-Form ini dirancang sesuai standar aksesibilitas web W3C WCAG:
-1. **Pemanfaatan Semantik HTML & ARIA Attributes:**
-   * Menggunakan atribut `aria-required="true"` pada setiap input yang wajib diisi.
-   * Penggunaan `role="tablist"`, `role="tab"`, dan `role="tabpanel"` untuk navigasi tab form yang ramah *screen reader*.
-   * Menggunakan `aria-describedby` untuk menghubungkan input dengan pesan petunjuk penjelas.
-2. **Keterhubungan Label & Input (`for` - `id`):**
-   * Semua bidang input terhubung eksplisit dengan elemen `<label>` melalui atribut `for` dan `id`, sehingga pengguna *screen reader* dapat mendengar konteks input secara tepat.
-3. **Pesan Pemberitahuan Dinamis (`aria-live="polite"`):**
-   * Elemen notifikasi status form menggunakan `aria-live="polite"` agar perubahan status validasi/berhasil langsung dibacakan oleh perangkat bantu tanpa mengganggu pengguna.
-4. **Ukuran Target Sentuh & Kontras Warna:**
-   * Tombol dan bidang input memiliki ukuran yang memenuhi standar layar sentuh perangkat mobile.
-   * Kontras warna antara teks dan latar belakang memenuhi standar minimum kecerahan.
-
-   # Dokumentasi Integrasi Data / API - Proyek Manajemen Kost
-
-- **Nama Fitur:** Rekomendasi Mitra & Perbaikan Kost (Lokal Mock API)
-- **Endpoint / Sumber Data:** `./data/vendor.json` (atau endpoint publik `https://jsonplaceholder.typicode.com/users`)
-- **HTTP Method:** `GET`
-- **HTTP Status Code yang Didukung:** 
-  - `200 OK` (Berhasil mengambil dan merender data JSON)
-  - `404 Not Found` / `500 Internal Server Error` (Ditangani melalui pengecekan `response.ok` dan dilempar ke blok `catch`)
-- **Format Struktur Data JSON Response:**
-  ```json
-  [
-    {
-      "id": 1,
-      "name": "Toko Listrik Terang Jaya",
-      "email": "terang.jaya@example.com",
-      "address": { "city": "Tarakan - Perlengkapan Lampu & Kabel" }
-    }
-  ]
-
-### Dokumentasi Backend REST API (Modul 9)
-
-**Base URL:** `http://localhost/pemweb-obe/api` (atau `http://localhost:8000/api`)
-
-| Endpoint | Method | Status Code | Content-Type | Deskripsi |
-| :--- | :---: | :---: | :---: | :--- |
-| `/health.php` | `GET` | `200 OK` | `application/json` | Memeriksa status kesehatan server backend PHP 8.4. |
-| `/alats.php` | `GET` | `200 OK` | `application/json` | Mengambil seluruh daftar inventaris alat fasilitas kost (Lampu LED, Kran Air, dll). |
-| `/alats.php` | `POST` | `201 Created` | `application/json` | Menambahkan data alat baru dengan input JSON yang telah tervalidasi. |
-| `/alats.php` | `POST` | `400 Bad Request` | `application/json` | Dikembalikan jika format body JSON rusak/syntax error atau bukan berupa object. |
-| `/alats.php` | `POST` | `415 Unsupported` | `application/json` | Dikembalikan oleh middleware jika header `Content-Type` bukan `application/json`. |
-| `/alats.php` | `POST` | `422 Unprocessable` | `application/json` | Dikembalikan jika nama kosong, nama > 100 karakter, atau jumlah < 0. |
-| `/alats.php` | `DELETE` | `405 Not Allowed` | `application/json` | Dikembalikan ketika memanggil HTTP Method yang belum didukung (misal: DELETE/PUT). |
-
-#### Konfigurasi Environment & Composer
-
-* **PHP Version:** PHP 8.4+
-* **Configuration Files:** `.env.example` (template), `.env` (lokal & disembunyikan via `.gitignore`)
-* **Dependency Validation:** `composer validate`
+PHP memerlukan hak tulis hanya pada subdirektori unggahan di `storage/`. Terapkan pembatasan akses dan langkah deployment pada [database/README.md](database/README.md). Sebelum aplikasi dipublikasikan, pastikan informasi kamar, alamat, kontak pengelola, dan konfigurasi lokal sudah sesuai.
