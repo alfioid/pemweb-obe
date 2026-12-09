@@ -78,12 +78,13 @@ Gunakan base URL sesuai lokasi instalasi, misalnya `http://localhost/pemweb-obe/
 
 ## Struktur Aplikasi
 
-- `index.html`, `auth/`, `admin/`, `user/`: halaman publik, autentikasi, dan portal.
-- `api/`: endpoint backend PHP.
-- `css/`, `js/`, `gambar/`: gaya, modul JavaScript, dan aset gambar.
-- `config/`, `includes/`: konfigurasi serta helper backend.
-- `database/`: skema, migrasi, dan panduan penyiapan.
-- `storage/`: unggahan runtime seperti bukti pembayaran, QRIS, foto laporan, dan foto kamar.
+- `index.html`, `auth/`, `admin/`, `user/`: halaman publik, autentikasi, serta shell dan tab portal.
+- `api/`: endpoint PHP; `public-kamar.php` menyediakan katalog publik, sedangkan `portal.php` menangani operasi portal.
+- `config/database.php` dan `includes/`: bootstrap koneksi PDO dari `.env` serta helper backend bersama.
+- `database/schema.sql` dan `database/migrations/`: skema untuk instalasi baru dan perubahan bertahap pada database lama.
+- `css/`, `js/`, `gambar/`: aset antarmuka yang dipakai halaman publik dan portal.
+- `storage/`: direktori runtime untuk unggahan; subdirektori yang dipakai aplikasi harus tersedia dan dapat ditulis PHP.
+- `vendor/` dan `.env`: dependensi Composer dan konfigurasi runtime. `vendor/` dibuat dengan Composer, sedangkan `.env` dibuat secara lokal/server dan tidak dimasukkan ke Git.
 - `admin/portal.html` dan `user/portal.html` adalah shell portal; konten tab dimuat dari `admin/tabs/` atau `user/tabs/` oleh modul di `js/admin-portal/tabs/` atau `js/user-portal/tabs/`.
 
-PHP memerlukan hak tulis hanya pada subdirektori unggahan di `storage/`. Terapkan pembatasan akses dan langkah deployment pada [database/README.md](database/README.md). Sebelum aplikasi dipublikasikan, pastikan informasi kamar, alamat, kontak pengelola, dan konfigurasi lokal sudah sesuai.
+Untuk menjalankan aplikasi, pertahankan file sumber di atas, `vendor/` hasil Composer, file `.env` lokal, database yang telah disiapkan, dan direktori unggahan. Arsip sementara atau salinan dependensi tidak menggantikan sumber, konfigurasi, maupun proses instalasi tersebut. PHP memerlukan hak tulis hanya pada subdirektori unggahan di `storage/`. Terapkan pembatasan akses dan langkah deployment pada [database/README.md](database/README.md). Sebelum aplikasi dipublikasikan, pastikan informasi kamar, alamat, kontak pengelola, dan konfigurasi lokal sudah sesuai.

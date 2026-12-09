@@ -34,7 +34,7 @@ File di `migrations/` hanya untuk database lama yang sudah memiliki skema dasar.
 
 ## Deployment
 
-1. Arahkan document root Apache ke direktori aplikasi, pasang dependensi dengan `composer install --no-dev --optimize-autoloader`, dan pastikan `.env` hanya tersedia di server.
+1. Arahkan document root Apache ke direktori aplikasi dan pasang dependensi dengan `composer install --no-dev --optimize-autoloader`. Buat file `.env` di server secara terpisah dari repository; isi `DB_HOST`, `DB_NAME`, `DB_USER`, dan `DB_PASS` dari panel hosting. Pada hosting, `DB_HOST` tidak selalu `127.0.0.1`.
 2. Untuk database baru, impor hanya `database/schema.sql`. Untuk database lama, backup data terlebih dahulu lalu gunakan migrasi yang sesuai; migrasi 001 tidak aman dijalankan ulang karena menambahkan kolom tanpa pemeriksaan duplikasi.
 3. Atur `display_errors=Off`, `log_errors=On`, `upload_max_filesize=6M`, dan `post_max_size=8M` pada konfigurasi PHP server. Gunakan HTTPS.
 4. Berikan PHP hak tulis hanya ke `storage/payment-proofs`, `storage/qris`, `storage/report-images`, dan `storage/room-images`.
@@ -42,6 +42,13 @@ File di `migrations/` hanya untuk database lama yang sudah memiliki skema dasar.
 6. Uji halaman utama, registrasi, login, katalog kamar, unggahan, dan portal admin/penghuni setelah deployment.
 
 Semua URL halaman dan API bersifat relatif sehingga aplikasi dapat dipasang pada document root maupun subfolder. Jangan mengunggah `.env`, cadangan database, atau file unggahan pengguna ke repositori.
+
+## Pemeriksaan jika katalog kamar menghasilkan 500
+
+1. Buka `/api/health.php`. Jika endpoint ini tidak merespons `{"status":"ok"}`, periksa Apache, PHP, dan URL aplikasi.
+2. Jika health check berhasil, pastikan file `.env` ada di root aplikasi pada server dan nilai koneksi database berasal dari panel hosting. File ini sengaja tidak disimpan di Git.
+3. Pastikan `vendor/autoload.php` tersedia, ekstensi `pdo_mysql` aktif, database dapat diakses dari hosting, dan `database/schema.sql` atau migrasi yang sesuai sudah diterapkan pada database yang dikonfigurasi.
+4. Periksa Apache/PHP error log untuk detail kegagalan. Respons publik hanya menyebut langkah pemeriksaan umum; kredensial dan detail exception tidak dikirim ke browser.
 
 ## Perilaku aplikasi
 

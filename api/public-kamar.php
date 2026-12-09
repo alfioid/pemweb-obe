@@ -1,8 +1,6 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../config/database.php';
-
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, max-age=0');
 
@@ -14,6 +12,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
 }
 
 try {
+    require_once __DIR__ . '/../config/database.php';
+
     $pdo = db();
     $columnRows = $pdo->query('SHOW COLUMNS FROM kamar')->fetchAll();
     $columns = array_column($columnRows, 'Field');
@@ -81,6 +81,6 @@ try {
     http_response_code(500);
     echo json_encode([
         'status' => 'error',
-        'message' => 'Data kamar belum dapat dimuat. Periksa koneksi database dan struktur tabel kamar.',
+        'message' => 'Data kamar belum dapat dimuat. Periksa file .env, koneksi database, dan struktur tabel kamar.',
     ], JSON_UNESCAPED_UNICODE);
 }
