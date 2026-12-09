@@ -70,10 +70,8 @@ pemweb-obe/
 2. Sesuaikan nilai konfigurasi lokal pada `.env`:
    ```env
    APP_ENV=local
-   APP_DEBUG=false
    DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_NAME=db_alfian_kost
+   DB_NAME=pemweb_obe
    DB_USER=root
    DB_PASS=
    ```
@@ -95,8 +93,8 @@ Gunakan akun uji berikut untuk keperluan evaluasi lokal (bukan kredensial asli):
 
 | Peran (*Role*) | Email / Username Demo | Password Demo | Hak Akses Utama |
 | :--- | :--- | :--- | :--- |
-| **Admin / Pengelola** | `admin@alfiankost.local` | `AdminDemo123!` | Kelola kamar, kelola penghuni, verifikasi pembayaran, kelola keluhan. |
-| **Penghuni Kos** | `sasa@alfiankost.local` | `PenghuniDemo123!` | Lihat status kamar/tagihan, kirim bukti pembayaran QRIS, ajukan keluhan. |
+| **Admin / Pengelola** | `admin@kost.com` | `Admin4321` | Kelola kamar, kelola penghuni, verifikasi pembayaran, kelola keluhan. |
+| **Penghuni Kos** | `sasa@kost.com` | `sasa123` | Lihat status kamar/tagihan, kirim bukti pembayaran QRIS, ajukan keluhan. |
 
 ## 10. Pengujian, Keamanan, Publikasi & Panduan Pengguna
 ### Panduan Singkat Pengguna (*User Guide*)
