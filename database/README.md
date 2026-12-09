@@ -5,7 +5,6 @@
 - PHP 8.1 atau lebih baru dengan ekstensi `pdo_mysql`, `fileinfo`, dan `mbstring`.
 - MySQL 5.7+ atau MariaDB 10.3+ dengan InnoDB dan dukungan prosedur tersimpan.
 - Apache 2.4 dengan PHP aktif, `mod_rewrite`, dan `AllowOverride All` pada document root aplikasi.
-- Composer 2.
 
 ## Instalasi database baru
 
@@ -23,7 +22,7 @@
 
    ```sql
    INSERT INTO users (nama, email, password_hash, role, status)
-   VALUES ('Nama Admin', 'admin@domain-anda', '<HASH_HASIL_PHP>', 'admin', 'Aktif');
+   VALUES ('Admin', 'admin@kost.com', '<HASH_HASIL_PHP>', 'admin', 'Aktif');
    ```
 
 Kata sandi admin dan penghuni disimpan pada `users.password_hash`; fitur ganti kata sandi admin menggunakan kolom yang sama dan tidak memerlukan tabel tambahan. Peran akun aplikasi hanya `admin` dan `penghuni`.
@@ -34,11 +33,11 @@ File di `migrations/` hanya untuk database lama yang sudah memiliki skema dasar.
 
 ## Deployment
 
-1. Arahkan document root Apache ke direktori aplikasi dan pasang dependensi dengan `composer install --no-dev --optimize-autoloader`. Buat file `.env` di server secara terpisah dari repository; isi `DB_HOST`, `DB_NAME`, `DB_USER`, dan `DB_PASS` dari panel hosting. Pada hosting, `DB_HOST` tidak selalu `127.0.0.1`.
+1. Arahkan document root Apache ke direktori aplikasi. Buat file `.env` di server secara terpisah dari repository; isi `DB_HOST`, `DB_NAME`, `DB_USER`, dan `DB_PASS` dari panel hosting. Pada hosting, `DB_HOST` tidak selalu `127.0.0.1`. Backend membaca file ini menggunakan fungsi bawaan PHP, jadi Composer dan `vendor/` tidak diperlukan.
 2. Untuk database baru, impor hanya `database/schema.sql`. Untuk database lama, backup data terlebih dahulu lalu gunakan migrasi yang sesuai; migrasi 001 tidak aman dijalankan ulang karena menambahkan kolom tanpa pemeriksaan duplikasi.
 3. Atur `display_errors=Off`, `log_errors=On`, `upload_max_filesize=6M`, dan `post_max_size=8M` pada konfigurasi PHP server. Gunakan HTTPS.
 4. Berikan PHP hak tulis hanya ke `storage/payment-proofs`, `storage/qris`, `storage/report-images`, dan `storage/room-images`.
-5. Pertahankan `.htaccess` aplikasi dan subdirektori `storage`; aturan ini menonaktifkan daftar folder serta akses langsung ke konfigurasi, kode vendor, database, dan file unggahan.
+5. Pertahankan `.htaccess` aplikasi dan subdirektori `storage`; aturan ini menonaktifkan daftar folder serta akses langsung ke konfigurasi, database, dan file unggahan.
 6. Uji halaman utama, registrasi, login, katalog kamar, unggahan, dan portal admin/penghuni setelah deployment.
 
 Semua URL halaman dan API bersifat relatif sehingga aplikasi dapat dipasang pada document root maupun subfolder. Jangan mengunggah `.env`, cadangan database, atau file unggahan pengguna ke repositori.
@@ -47,7 +46,7 @@ Semua URL halaman dan API bersifat relatif sehingga aplikasi dapat dipasang pada
 
 1. Buka `/api/health.php`. Jika endpoint ini tidak merespons `{"status":"ok"}`, periksa Apache, PHP, dan URL aplikasi.
 2. Jika health check berhasil, pastikan file `.env` ada di root aplikasi pada server dan nilai koneksi database berasal dari panel hosting. File ini sengaja tidak disimpan di Git.
-3. Pastikan `vendor/autoload.php` tersedia, ekstensi `pdo_mysql` aktif, database dapat diakses dari hosting, dan `database/schema.sql` atau migrasi yang sesuai sudah diterapkan pada database yang dikonfigurasi.
+3. Pastikan ekstensi `pdo_mysql` aktif, database dapat diakses dari hosting, dan `database/schema.sql` atau migrasi yang sesuai sudah diterapkan pada database yang dikonfigurasi.
 4. Periksa Apache/PHP error log untuk detail kegagalan. Respons publik hanya menyebut langkah pemeriksaan umum; kredensial dan detail exception tidak dikirim ke browser.
 
 ## Perilaku aplikasi

@@ -1,3 +1,5 @@
+export { escapeHtml } from '../portal-runtime.js';
+
 export const state = {
     csrf: '',
     user: null,
@@ -18,10 +20,6 @@ const API = new URL('../api/portal.php', window.location.href);
 const money = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
 const dateFmt = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 let toastTimer;
-
-export const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-})[c]);
 
 export function moneyText(value) {
     return money.format(Number(value) || 0);

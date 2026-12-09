@@ -17,19 +17,17 @@
 - PHP 8.1+
 - MySQL 5.7+ atau MariaDB 10.3+
 - Apache 2.4 melalui Laragon
-- Composer 2
 
 ## Menjalankan Program
 
 1. Letakkan repository di document root Apache, misalnya `C:\laragon\www\pemweb-obe`.
 2. Jalankan Apache dan MySQL melalui Laragon.
 3. Siapkan database dan kredensial lokal dengan menyalin `.env.example` menjadi `.env`, lalu sesuaikan nilainya.
-4. Pasang dependensi PHP dengan `composer install`.
-5. Untuk database baru, impor `database/schema.sql`. Untuk database lama, buat backup dan jalankan migrasi sesuai urutan pada [database/README.md](database/README.md). Jangan menjalankan migrasi setelah mengimpor skema baru.
-6. Buat akun admin awal mengikuti panduan di [database/README.md](database/README.md).
-7. Buka `http://localhost/pemweb-obe/`. Jangan membuka halaman melalui `file://`.
+4. Untuk database baru, impor `database/schema.sql`. Untuk database lama, buat backup dan jalankan migrasi sesuai urutan pada [database/README.md](database/README.md). Jangan menjalankan migrasi setelah mengimpor skema baru.
+5. Buat akun admin awal mengikuti panduan di [database/README.md](database/README.md).
+6. Buka `http://localhost/pemweb-obe/`. Jangan membuka halaman melalui `file://`.
 
-Panduan konfigurasi, kredensial database, migrasi, dan deployment tersedia di [database/README.md](database/README.md).
+Backend membaca `.env` menggunakan fungsi bawaan PHP dan tidak memerlukan Composer atau direktori `vendor/`. Panduan konfigurasi, kredensial database, migrasi, dan deployment tersedia di [database/README.md](database/README.md).
 
 ## Modul 2: Struktur HTML dan Navigasi
 
@@ -80,11 +78,20 @@ Gunakan base URL sesuai lokasi instalasi, misalnya `http://localhost/pemweb-obe/
 
 - `index.html`, `auth/`, `admin/`, `user/`: halaman publik, autentikasi, serta shell dan tab portal.
 - `api/`: endpoint PHP; `public-kamar.php` menyediakan katalog publik, sedangkan `portal.php` menangani operasi portal.
-- `config/database.php` dan `includes/`: bootstrap koneksi PDO dari `.env` serta helper backend bersama.
+- `config/database.php` dan `includes/`: bootstrap koneksi PDO dari `.env` menggunakan fungsi bawaan PHP serta helper backend bersama.
 - `database/schema.sql` dan `database/migrations/`: skema untuk instalasi baru dan perubahan bertahap pada database lama.
 - `css/`, `js/`, `gambar/`: aset antarmuka yang dipakai halaman publik dan portal.
 - `storage/`: direktori runtime untuk unggahan; subdirektori yang dipakai aplikasi harus tersedia dan dapat ditulis PHP.
-- `vendor/` dan `.env`: dependensi Composer dan konfigurasi runtime. `vendor/` dibuat dengan Composer, sedangkan `.env` dibuat secara lokal/server dan tidak dimasukkan ke Git.
+- `.env`: konfigurasi runtime yang dibuat secara lokal/server dan tidak dimasukkan ke Git.
 - `admin/portal.html` dan `user/portal.html` adalah shell portal; konten tab dimuat dari `admin/tabs/` atau `user/tabs/` oleh modul di `js/admin-portal/tabs/` atau `js/user-portal/tabs/`.
 
-Untuk menjalankan aplikasi, pertahankan file sumber di atas, `vendor/` hasil Composer, file `.env` lokal, database yang telah disiapkan, dan direktori unggahan. Arsip sementara atau salinan dependensi tidak menggantikan sumber, konfigurasi, maupun proses instalasi tersebut. PHP memerlukan hak tulis hanya pada subdirektori unggahan di `storage/`. Terapkan pembatasan akses dan langkah deployment pada [database/README.md](database/README.md). Sebelum aplikasi dipublikasikan, pastikan informasi kamar, alamat, kontak pengelola, dan konfigurasi lokal sudah sesuai.
+Untuk menjalankan aplikasi, pertahankan file sumber, file `.env` lokal, database yang telah disiapkan, dan direktori unggahan. PHP memerlukan hak tulis hanya pada subdirektori unggahan di `storage/`. Terapkan pembatasan akses dan langkah deployment pada [database/README.md](database/README.md). Sebelum aplikasi dipublikasikan, pastikan informasi kamar, alamat, kontak pengelola, dan konfigurasi lokal sudah sesuai.
+
+# Definition of Done (DoD) - Proyek Web
+
+- [✓] Fitur utama berfungsi penuh (frontend, API, database, autentikasi/otorisasi) dan responsif
+- [✓] Sudah melalui code review/peer review dan isu prioritas sudah diperbaiki
+- [✓] Validasi input, penanganan error, dan kontrol keamanan dasar (seperti otorisasi & isolasi secret) sudah diterapkan
+- [✓] Memiliki bukti testing/regression check yang terdokumentasi
+- [✓] Dokumentasi relevan (README, API docs, user guide, konfigurasi environment) sudah diperbarui
+- [✓] Dapat dijalankan pada environment target (staging/production) serta fallback lokal Laragon 5 (PHP 8.4)

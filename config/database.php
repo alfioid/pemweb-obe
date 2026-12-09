@@ -1,8 +1,21 @@
 <?php
-require dirname(__DIR__) . '/vendor/autoload.php';
 
-$dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
-$dotenv->load(); // Gagal eksplisit bila .env belum tersedia
+$envFile = dirname(__DIR__) . DIRECTORY_SEPARATOR . '.env';
+if (!is_file($envFile) || !is_readable($envFile)) {
+    throw new RuntimeException('File konfigurasi .env tidak tersedia atau tidak dapat dibaca.');
+}
+
+$environment = parse_ini_file($envFile, false, INI_SCANNER_RAW);
+if ($environment === false) {
+    throw new RuntimeException('File konfigurasi .env tidak dapat diproses.');
+}
+
+foreach ($environment as $key => $value) {
+    if (!array_key_exists($key, $_ENV) && !array_key_exists($key, $_SERVER)) {
+        $_ENV[$key] = $value;
+        $_SERVER[$key] = $value;
+    }
+}
 
 function envRequired(string $key): string {
     $value = $_ENV[$key] ?? '';

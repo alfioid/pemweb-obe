@@ -1,3 +1,5 @@
+import { escapeHtml } from './portal-runtime.js';
+
 (() => {
     'use strict';
 
@@ -7,9 +9,6 @@
     const availableRooms = [];
     let publicSummary = { total_kamar: 0, kamar_tersedia: 0 };
 
-    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    })[character]);
     const formatCurrency = (value) => {
         const amount = Number(value);
         return Number.isFinite(amount) ? `Rp ${new Intl.NumberFormat('id-ID').format(amount)}` : 'Hubungi pengelola';
