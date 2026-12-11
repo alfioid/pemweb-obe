@@ -147,6 +147,18 @@ function portalUserData(PDO $pdo, array $user): array
     ];
 }
 
+function portalSettingValues(PDO $pdo, array $keys): array
+{
+    $placeholders = implode(', ', array_fill(0, count($keys), '?'));
+    $stmt = $pdo->prepare("SELECT setting_key, setting_value FROM portal_settings WHERE setting_key IN ({$placeholders})");
+    $stmt->execute($keys);
+    $values = [];
+    foreach ($stmt->fetchAll() as $row) {
+        $values[(string) $row['setting_key']] = (string) $row['setting_value'];
+    }
+    return $values;
+}
+
 try {
     $pdo = db();
     $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
@@ -199,6 +211,45 @@ try {
                 if (is_file($previousPath)) unlink($previousPath);
             }
             portalReply(['status' => 'sukses', 'message' => 'Gambar QRIS berhasil diperbarui.']);
+        }
+        throw new PortalApiError(405, 'Metode tidak diizinkan.');
+    }
+
+    if ($resource === 'bank-settings') {
+        $user = portalRequireRole(['admin', 'penghuni']);
+        $keys = ['bank_transfer_name', 'bank_transfer_account_name', 'bank_transfer_account_number'];
+        if ($method === 'GET') {
+            $settings = portalSettingValues($pdo, $keys);
+            portalReply([
+                'status' => 'sukses',
+                'bank_name' => $settings['bank_transfer_name'] ?? '',
+                'account_name' => $settings['bank_transfer_account_name'] ?? '',
+                'account_number' => $settings['bank_transfer_account_number'] ?? '',
+            ]);
+        }
+        if ($method === 'POST') {
+            if ($user['role'] !== 'admin') throw new PortalApiError(403, 'Anda tidak memiliki izin untuk tindakan ini.');
+            portalRequireCsrf();
+            $input = portalInput();
+            $settings = [
+                'bank_transfer_name' => trim((string) ($input['bank_name'] ?? '')),
+                'bank_transfer_account_name' => trim((string) ($input['account_name'] ?? '')),
+                'bank_transfer_account_number' => trim((string) ($input['account_number'] ?? '')),
+            ];
+            if (
+                $settings['bank_transfer_name'] === '' || mb_strlen($settings['bank_transfer_name']) > 100 ||
+                $settings['bank_transfer_account_name'] === '' || mb_strlen($settings['bank_transfer_account_name']) > 100 ||
+                $settings['bank_transfer_account_number'] === '' || mb_strlen($settings['bank_transfer_account_number']) > 50
+            ) {
+                throw new PortalApiError(422, 'Nama bank, nama pemilik rekening, dan nomor rekening wajib diisi dengan batas panjang yang valid.');
+            }
+            $saveSetting = $pdo->prepare('INSERT INTO portal_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)');
+            $pdo->beginTransaction();
+            foreach ($settings as $key => $value) {
+                $saveSetting->execute([$key, $value]);
+            }
+            $pdo->commit();
+            portalReply(['status' => 'sukses', 'message' => 'Informasi rekening bank berhasil disimpan.']);
         }
         throw new PortalApiError(405, 'Metode tidak diizinkan.');
     }
@@ -357,6 +408,16 @@ try {
             }
             $date = portalDate($dateInput, 'pembayaran');
             if (!in_array($methodName, ['QRIS', 'Transfer bank', 'Tunai'], true)) throw new PortalApiError(422, 'Metode pembayaran tidak valid.');
+            if ($methodName === 'Transfer bank') {
+                $bankSettings = portalSettingValues($pdo, ['bank_transfer_name', 'bank_transfer_account_name', 'bank_transfer_account_number']);
+                if (
+                    empty($bankSettings['bank_transfer_name']) ||
+                    empty($bankSettings['bank_transfer_account_name']) ||
+                    empty($bankSettings['bank_transfer_account_number'])
+                ) {
+                    throw new PortalApiError(409, 'Transfer bank belum tersedia. Pengelola harus melengkapi informasi rekening terlebih dahulu.');
+                }
+            }
             $profile = portalUserData($pdo, $user);
             $room = $profile['kamar'];
             if (!$room) throw new PortalApiError(409, 'Akun belum memiliki kamar aktif. Hubungi pengelola.');

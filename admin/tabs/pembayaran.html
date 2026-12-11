@@ -9,6 +9,16 @@
             <div class="admin-form-actions admin-field-full"><span>Perubahan langsung terlihat oleh penghuni.</span><button class="admin-btn admin-btn-primary" type="submit">Simpan gambar QRIS</button></div>
         </form>
     </section>
+    <section class="admin-panel qris-settings-panel">
+        <div class="admin-panel-heading"><div><span class="admin-eyebrow">PENGATURAN PEMBAYARAN</span><h2>Rekening transfer bank</h2></div><span class="admin-detail-icon">№</span></div>
+        <p class="admin-muted">Lengkapi nomor rekening agar metode transfer bank dapat dipilih oleh penghuni. Pengaturan disimpan tanpa mengubah struktur database.</p>
+        <form id="bank-settings-form" class="admin-form-grid">
+            <label class="admin-field"><span class="admin-field-label">Nama bank <span>*</span></span><input name="bank_name" type="text" maxlength="100" required></label>
+            <label class="admin-field"><span class="admin-field-label">Nama pemilik rekening <span>*</span></span><input name="account_name" type="text" maxlength="100" required></label>
+            <label class="admin-field admin-field-full"><span class="admin-field-label">Nomor rekening <span>*</span></span><input name="account_number" type="text" maxlength="50" required></label>
+            <div class="admin-form-actions admin-field-full"><span>Nomor rekening wajib diisi untuk mengaktifkan transfer bank.</span><button class="admin-btn admin-btn-primary" type="submit">Simpan rekening bank</button></div>
+        </form>
+    </section>
                     <div class="admin-notice"><span>i</span><p>Setujui hanya setelah pembayaran benar-benar diterima. Persetujuan akan memperbarui status dan membuat transaksi pemasukan satu kali.</p></div>
                     <section class="admin-panel admin-table-panel payment-review-panel"><div class="admin-table-wrap"><table><thead><tr><th>PENGHUNI</th><th>TAGIHAN</th><th>TANGGAL</th><th>METODE / CATATAN</th><th>NOMINAL</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="admin-payment-table"></tbody></table></div></section>
                 </section>

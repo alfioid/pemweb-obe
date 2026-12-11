@@ -19,8 +19,16 @@ async function refresh() {
 
 let initialized = false;
 export async function activate() {
-    const [payments, qris] = await Promise.all([fetchData('admin-payments'), request('qris-settings')]);
+    const [payments, qris, bank] = await Promise.all([
+        fetchData('admin-payments'),
+        request('qris-settings'),
+        request('bank-settings'),
+    ]);
     state.payments = payments;
+    const bankForm = document.querySelector('#bank-settings-form');
+    bankForm.elements.bank_name.value = bank.bank_name;
+    bankForm.elements.account_name.value = bank.account_name;
+    bankForm.elements.account_number.value = bank.account_number;
     const qrisImage = document.querySelector('#qris-current-image');
     const qrisPlaceholder = document.querySelector('#qris-image-placeholder');
     if (qris.image_url) {
@@ -65,6 +73,27 @@ export async function activate() {
                 qrisForm.reset();
                 if (previewUrl) URL.revokeObjectURL(previewUrl);
                 previewUrl = '';
+                toast(result.message);
+            } catch (error) {
+                showError(error);
+            } finally {
+                button.disabled = false;
+            }
+        });
+        bankForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (!bankForm.reportValidity()) return;
+            const button = bankForm.querySelector('[type="submit"]');
+            button.disabled = true;
+            try {
+                const result = await request('bank-settings', {
+                    method: 'POST',
+                    body: {
+                        bank_name: bankForm.elements.bank_name.value.trim(),
+                        account_name: bankForm.elements.account_name.value.trim(),
+                        account_number: bankForm.elements.account_number.value.trim(),
+                    },
+                });
                 toast(result.message);
             } catch (error) {
                 showError(error);

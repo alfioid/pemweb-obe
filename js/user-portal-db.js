@@ -21,8 +21,8 @@ function setHeader(user) {
     document.querySelectorAll('[data-user-name]').forEach((element) => { element.textContent = name; });
     document.querySelectorAll('[data-room]').forEach((element) => { element.textContent = roomNumber; });
     document.querySelectorAll('[data-user-room]').forEach((element) => { element.textContent = room; });
-    const avatar = document.querySelector('[data-user-initials]');
-    if (avatar) avatar.textContent = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toUpperCase();
+    const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toUpperCase();
+    document.querySelectorAll('[data-user-initials]').forEach((avatar) => { avatar.textContent = initials; });
 }
 
 async function loadView(view, force = false) {

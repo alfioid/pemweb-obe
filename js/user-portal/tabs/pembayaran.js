@@ -7,10 +7,11 @@ const currentDate = () => {
 
 export async function init({ request, state, toast, refresh }) {
     const root = document.querySelector('#view-pembayaran');
-    const [profile, payments, qris] = await Promise.all([
+    const [profile, payments, qris, bank] = await Promise.all([
         request('me'),
         request('payments'),
         request('qris-settings'),
+        request('bank-settings'),
     ]);
     state.user = profile.data;
     const room = profile.data.kamar;
@@ -31,10 +32,23 @@ export async function init({ request, state, toast, refresh }) {
     const method = form.elements.method;
     const proof = form.elements.proof;
     const mark = root.querySelector('#proof-required-mark');
+    const bankOption = method.querySelector('[data-bank-transfer-option]');
+    const bankDetails = root.querySelector('#bank-transfer-details');
+    const methodHint = root.querySelector('#payment-method-hint');
+    const bankConfigured = Boolean(bank.bank_name && bank.account_name && bank.account_number);
+    bankOption.disabled = !bankConfigured;
+    if (bankConfigured) {
+        root.querySelector('[data-bank-name]').textContent = bank.bank_name;
+        root.querySelector('[data-bank-account-name]').textContent = bank.account_name;
+        root.querySelector('[data-bank-account-number]').textContent = bank.account_number;
+    } else {
+        methodHint.textContent = 'Transfer bank belum tersedia; pengelola perlu mengatur rekening terlebih dahulu.';
+    }
     const updateProofRequirement = () => {
         const required = method.value !== 'Tunai';
         proof.required = required;
         mark.hidden = !required;
+        bankDetails.hidden = method.value !== 'Transfer bank';
         proof.closest('label').querySelector('.field-hint').textContent = required
             ? 'Unggah foto JPG, PNG, atau WEBP maksimal 5 MB. Wajib untuk QRIS dan transfer bank.'
             : 'Opsional untuk pembayaran tunai.';

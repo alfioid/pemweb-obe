@@ -4,8 +4,8 @@
                         <div class="stacked-panels">
                             <section class="panel">
                                 <div class="panel-heading"><div><span class="eyebrow">TAGIHAN BULANAN</span><h2>Rincian pembayaran</h2></div><span class="invoice-icon" aria-hidden="true">▤</span></div>
-                                <div class="invoice-number"><span>Nomor tagihan</span><strong id="invoice-number">AK-2026-101-11</strong></div>
-                                <div class="detail-list invoice-details"><div><span>Nama penghuni</span><strong data-user-name>Budi Santoso</strong></div><div><span>Kamar</span><strong>Kamar <span data-room>101</span></strong></div><div><span>Periode sewa</span><strong id="invoice-period"></strong></div><div><span>Biaya admin</span><strong class="text-success">Gratis</strong></div></div>
+                                <div class="invoice-number"><span>Nomor tagihan</span><strong id="invoice-number">—</strong></div>
+                                <div class="detail-list invoice-details"><div><span>Nama penghuni</span><strong data-user-name>—</strong></div><div><span>Kamar</span><strong>Kamar <span data-room>—</span></strong></div><div><span>Periode sewa</span><strong id="invoice-period"></strong></div><div><span>Biaya admin</span><strong class="text-success">Gratis</strong></div></div>
                                 <div class="invoice-total"><span>Total pembayaran</span><strong data-rent>Rp 1.500.000</strong></div>
                             </section>
                             <section class="panel">
@@ -13,7 +13,8 @@
                                 <div class="notice notice-info"><span aria-hidden="true">i</span><p>Konfirmasi disimpan ke database dengan status menunggu verifikasi pengelola. Ini bukan proses pembayaran otomatis.</p></div>
                                 <form id="payment-form" class="form-grid" novalidate>
                                     <label class="field"><span class="field-label">Tanggal pembayaran <span class="required-mark">*</span></span><input name="date" type="date" required></label>
-                                    <label class="field">Metode pembayaran<select name="method"><option>QRIS</option><option>Transfer bank</option><option>Tunai</option></select></label>
+                                    <label class="field">Metode pembayaran<select name="method"><option>QRIS</option><option value="Transfer bank" data-bank-transfer-option>Transfer bank</option><option>Tunai</option></select><small class="field-hint" id="payment-method-hint"></small></label>
+                                    <div class="notice notice-info field-full" id="bank-transfer-details" hidden><span aria-hidden="true">i</span><p>Transfer ke <strong data-bank-name>—</strong>, a.n. <strong data-bank-account-name>—</strong><br>Nomor rekening: <strong data-bank-account-number>—</strong></p></div>
                                     <label class="field field-full">Catatan / nomor referensi<input name="reference" type="text" placeholder="Opsional"></label>
                                     <label class="field field-full"><span class="field-label">Foto bukti transfer <span class="required-mark" id="proof-required-mark">*</span></span><input name="proof" type="file" accept="image/jpeg,image/png,image/webp" required><small class="field-hint">Unggah foto JPG, PNG, atau WEBP maksimal 5 MB. Wajib untuk QRIS dan transfer bank.</small></label>
                                     <div class="form-footer field-full"><span></span><button class="button button-primary" type="submit">Simpan konfirmasi <span aria-hidden="true">→</span></button></div>
