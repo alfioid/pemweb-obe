@@ -102,3 +102,4 @@ Dokumen ini mencatat daftar *endpoint* dan pemrosesan *request* aktual pada proy
 * **`401 Unauthorized` / `403 Forbidden`:** Pengguna belum *login*, peran (*role*) tidak sesuai, metode HTTP bukan `POST`, atau `csrf_token` tidak valid.
 * **`404 Not Found`:** ID kamar, penghuni, atau pembayaran tidak ditemukan di basis data.
 * **`500 Internal Server Error`:** Kesalahan internal server (detail *stack trace* disembunyikan dari respons publik karena `display_errors=Off`).
+coba
