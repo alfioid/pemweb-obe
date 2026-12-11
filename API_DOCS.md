@@ -101,9 +101,4 @@ Dokumen ini mencatat daftar *endpoint* dan pemrosesan *request* aktual pada proy
 * **`400 Bad Request` / `422 Unprocessable Entity`:** Input kosong, format berkas tidak valid, atau nominal tidak sesuai.
 * **`401 Unauthorized` / `403 Forbidden`:** Pengguna belum *login*, peran (*role*) tidak sesuai, metode HTTP bukan `POST`, atau `csrf_token` tidak valid.
 * **`404 Not Found`:** ID kamar, penghuni, atau pembayaran tidak ditemukan di basis data.
-<<<<<<< HEAD
 * **`500 Internal Server Error`:** Kesalahan internal server (detail *stack trace* disembunyikan dari respons publik karena `display_errors=Off`).
-coba
-=======
-* **`500 Internal Server Error`:** Kesalahan internal server (detail *stack trace* disembunyikan dari respons publik karena `display_errors=Off`).
->>>>>>> c09308e42a635e3620592e0846dd3fb62b976534
