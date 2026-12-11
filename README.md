@@ -1,97 +1,124 @@
-# Praktikum Pemrograman Web
+# Alfian Kost (`pemweb-obe`) — Sistem Manajemen & Promosi Kos
 
-## Identitas Mata Kuliah
+![Status Rilis](https://img.shields.io/badge/release-v1.0.0--rc1-blue)
+![PHP Version](https://img.shields.io/badge/PHP-8.4-777BB4)
+![Environment](https://img.shields.io/badge/Server-Laragon%205%20%7C%20MySQL-orange)
 
-- **Nama:** Muhammad Nur Alfian
-- **Program Studi:** Teknik Komputer
-- **Institusi:** Universitas Borneo Tarakan
-- **Mata kuliah:** Pemrograman Web
+## 1. Nama & Tujuan Aplikasi
+**Alfian Kost (`pemweb-obe`)** adalah aplikasi web *full-stack* untuk promosi unit kamar kos sekaligus pengelolaan operasional penghuni, status sewa kamar, verifikasi pembayaran (termasuk QRIS), dan pelaporan kendala fasilitas secara terpusat.
 
-## Deskripsi Proyek
+## 2. Masalah & Pengguna Sasaran
+* **Permasalahan:** Pencatatan data penghuni, ketersediaan kamar, bukti pembayaran bulanan, dan keluhan perawatan yang masih manual rawan tercecer, sulit dipantau riwayatnya, serta menyulitkan calon penghuni mengecek ketersediaan kamar.
+* **Pengguna Sasaran:**
+  1. **Pengelola / Admin Kos:** Mengelola data kamar, memverifikasi pendaftaran dan pembayaran penghuni, memperbarui status hunian, serta menindaklanjuti laporan kendala.
+  2. **Penghuni Kos:** Melihat informasi kamar dan tagihan, mengunggah bukti pembayaran QRIS, serta mengirimkan laporan kendala fasilitas.
+  3. **Calon Penghuni (Publik):** Melihat daftar kamar yang tersedia, fasilitas, harga sewa, dan informasi kontak kos.
 
-**Alfian Kost** adalah aplikasi pengelolaan kost yang menyediakan katalog kamar publik, pendaftaran penghuni, portal penghuni, dan panel admin. Frontend dibuat dengan HTML, CSS, dan JavaScript modules; backend menggunakan PHP dan MySQL/MariaDB.
+## 3. Fitur Utama
+* **Katalog & Informasi Kamar Publik:** Menampilkan daftar kamar, status ketersediaan, spesifikasi fasilitas, dan informasi lokasi kos secara responsif.
+* **Autentikasi & Otorisasi Berbasis Peran (*Role*):** Pemisahan sesi dan hak akses antara halaman pengelola/admin dan halaman penghuni (`user/`).
+* **Manajemen Data Penghuni & Kamar (CRUD):** Penambahan, pembaruan status sewa, pengelolaan unit kamar, dan penonaktifan akun/kamar dengan konfirmasi.
+* **Alur Pembayaran & Verifikasi QRIS:** Pengajuan konfirmasi pembayaran oleh penghuni (`user/pembayaran.php`) yang dilindungi token CSRF dan diverifikasi oleh admin.
+* **Pelaporan Kendala Fasilitas:** Pencatatan keluhan/perbaikan kamar oleh penghuni beserta pemantauan status penyelesaiannya.
 
-## Teknologi
+## 4. Arsitektur & Teknologi
+* **Frontend:** HTML5, CSS3 (`public/css/styles.css`), Vanilla JavaScript (`defer` pada `dashboard.js`).
+* **Backend:** PHP 8.4 native/modular dengan helper sesi, validasi input server, dan proteksi CSRF.
+* **Database:** MySQL / MariaDB (via PDO / MySQLi).
+* **Web Server, CI & Konfigurasi:** Apache (Laragon 5) dengan perlindungan `.htaccess`, `.gitignore`, dan alur pengecekan `.github/workflows/`.
 
-- HTML, CSS, dan JavaScript modules
-- PHP 8.1+
-- MySQL 5.7+ atau MariaDB 10.3+
-- Apache 2.4 melalui Laragon
+### Struktur Direktori Aktual Proyek
+```text
+pemweb-obe/
+├── .github/
+│   └── workflows/          # Alur pengecekan CI otomatis repositori
+├── public/                 # Aset publik, CSS (styles.css), JS (dashboard.js), & HTML (header.php)
+├── user/                   # Halaman & aksi khusus penghuni (termasuk pembayaran.php)
+├── admin/                  # Halaman & pengelolaan data oleh admin/pengelola kos
+├── includes/               # Koneksi database, helper sesi/role, & validasi CSRF
+├── database/               # Skema SQL & export database development aman
+├── .htaccess               # Aturan routing & pemblokiran akses langsung (.env, .git)
+├── .gitignore              # Pengecualian berkas lokal sensitif (.env, .venv/)
+├── .env.example            # Template variabel konfigurasi environment (76 bytes)
+├── README.md               # Dokumentasi utama proyek
+├── API_DOCS.md             # Dokumentasi endpoint & pemrosesan form aktual
+└── AI_USAGE_LOG.md         # Catatan transparansi penggunaan AI
+```
+> *Catatan: Proyek menggunakan PHP 8.4 native tanpa Composer (`vendor/` dan `composer.lock` tidak digunakan). Berkas `.env` dan lingkungan Python lokal `.venv/` dikecualikan dari repositori serta arsip rilis bersih.*
 
-## Menjalankan Program
+## 5. Instalasi pada Laragon 5 + PHP 8.4
+1. Pastikan **Laragon 5** terpasang dengan versi **PHP 8.4** dan layanan **MySQL/MariaDB** aktif.
+2. Salin atau *clone* proyek ke direktori web root Laragon:
+   ```bash
+   cd C:\laragon\www
+   git clone https://github.com/alfioid/pemweb-obe.git
+   cd pemweb-obe
+   ```
+3. Pastikan *checkout* pada tag *release candidate* `v1.0.0-rc1`:
+   ```bash
+   git checkout v1.0.0-rc1
+   ```
+4. Buat database baru melalui HeidiSQL/phpMyAdmin (misalnya `db_alfian_kost`) lalu *import* berkas skema/data uji aman dari folder `database/`.
+5. Jalankan Laragon (*Start All*) dan buka aplikasi melalui browser di:
+   `http://localhost/pemweb-obe/`
 
-1. Letakkan repository di document root Apache, misalnya `C:\laragon\www\pemweb-obe`.
-2. Jalankan Apache dan MySQL melalui Laragon.
-3. Siapkan database dan kredensial lokal dengan menyalin `.env.example` menjadi `.env`, lalu sesuaikan nilainya.
-4. Untuk database baru, impor `database/schema.sql`. Untuk database lama, buat backup dan jalankan migrasi sesuai urutan pada [database/README.md](database/README.md). Jangan menjalankan migrasi setelah mengimpor skema baru.
-5. Buat akun admin awal mengikuti panduan di [database/README.md](database/README.md).
-6. Buka `http://localhost/pemweb-obe/`. Jangan membuka halaman melalui `file://`.
+## 6. Konfigurasi Lingkungan Aplikasi
+1. Salin berkas `.env.example` menjadi `.env`:
+   ```bash
+   copy .env.example .env
+   ```
+2. Sesuaikan nilai konfigurasi lokal pada `.env`:
+   ```env
+   APP_ENV=local
+   DB_HOST=127.0.0.1
+   DB_NAME=pemweb_obe
+   DB_USER=root
+   DB_PASS=
+   ```
+> **Catatan Keamanan:** Berkas `.env` dan direktori `.venv/` tidak disertakan dalam repositori publik maupun paket rilis bersih, serta akses HTTP langsung ke `.env` diblokir oleh `.htaccess`.
 
-Backend membaca `.env` menggunakan fungsi bawaan PHP dan tidak memerlukan Composer atau direktori `vendor/`. Panduan konfigurasi, kredensial database, migrasi, dan deployment tersedia di [database/README.md](database/README.md).
+## 7. Skema & Relasi Basis Data
+Struktur basis data utama **Alfian Kost** terdiri dari entitas yang saling berelasi:
+* **`users`**: Menyimpan data akun pengguna (`id_user` PK, `nama`, `email`, `password_hash`, `role` [`admin`/`penghuni`], `status_aktif`).
+* **`kamar`**: Menyimpan daftar unit kos (`id_kamar` PK, `nomor_kamar`, `tipe`, `harga_bulanan`, `status_kamar` [`tersedia`/`terisi`/`perbaikan`]).
+* **`penghuni` / `sewa`**: Menghubungkan akun penghuni dengan unit kamar (`id_sewa` PK, `id_user` FK, `id_kamar` FK, `tanggal_masuk`, `status_sewa`).
+* **`pembayaran`**: Mencatat transaksi tagihan dan bukti bayar QRIS (`id_pembayaran` PK, `id_sewa` FK, `bulan_tagihan`, `nominal`, `bukti_bayar`, `status_verifikasi`, `created_at`).
+* **`keluhan`**: Mencatat laporan kerusakan/kendala penghuni (`id_keluhan` PK, `id_user` FK, `id_kamar` FK, `deskripsi`, `status_keluhan`).
 
-## Modul 2: Struktur HTML dan Navigasi
+## 8. Dokumentasi API & Pemrosesan Form
+Dokumentasi lengkap mengenai daftar *endpoint*, metode HTTP, hak akses peran, parameter permintaan (*request*), dan contoh respons aktual tersedia pada berkas **[API_DOCS.md](./API_DOCS.md)**.
 
-Halaman menggunakan struktur HTML seperti `head` dan `body`. Bagian `body` memiliki header dan navigasi untuk menuju bagian halaman, serta konten utama yang disusun dengan elemen semantik dan heading.
+## 9. Akun Demo & Hak Akses
+Gunakan akun uji berikut untuk keperluan evaluasi lokal (bukan kredensial asli):
 
-## Catatan Desain
+| Peran (*Role*) | Email / Username Demo | Password Demo | Hak Akses Utama |
+| :--- | :--- | :--- | :--- |
+| **Admin / Pengelola** | `admin@kost.com` | `Admin4321` | Kelola kamar, kelola penghuni, verifikasi pembayaran, kelola keluhan. |
+| **Penghuni Kos** | `sasa@kost.com` | `sasa123` | Lihat status kamar/tagihan, kirim bukti pembayaran QRIS, ajukan keluhan. |
 
-1. **Grid dan Flexbox:** CSS Grid digunakan untuk tata letak bagian seperti hero dan daftar kartu; Flexbox merapikan navigasi dan isi komponen. Tata letak menyesuaikan ukuran layar.
-2. **Variabel CSS:** token warna, tipografi, radius, dan bayangan disimpan di `:root` pada `css/public.css` agar tema lebih mudah dirawat.
-3. **Komponen berulang:** kelas CSS digunakan kembali untuk tombol, kartu, formulir, dan elemen antarmuka lain.
-4. **Fokus keyboard:** gaya `:focus-visible` membantu pengguna melihat elemen yang sedang dipilih dengan keyboard.
-5. **Gambar responsif:** foto menggunakan ukuran dan pemotongan yang sesuai komponen; aturan responsif membantu mencegah tampilan meluber pada layar kecil.
+## 10. Pengujian, Keamanan, Publikasi & Panduan Pengguna
+### Panduan Singkat Pengguna (*User Guide*)
+1. **Masuk (*Login*):** Buka halaman utama $\rightarrow$ pilih menu *Login* $\rightarrow$ masukkan kredensial sesuai *role* (Admin atau Penghuni).
+2. **Alur Penghuni:** Cek detail kamar & tagihan $\rightarrow$ buka menu **Pembayaran** (`user/pembayaran.php`) $\rightarrow$ unggah bukti pembayaran QRIS $\rightarrow$ pantau status verifikasi.
+3. **Alur Admin:** Masuk ke dashboard admin $\rightarrow$ periksa daftar pembayaran masuk $\rightarrow$ lakukan verifikasi/penolakan $\rightarrow$ kelola ketersediaan kamar dan laporan kendala.
+4. **Keluar (*Logout*):** Klik tombol *Logout* untuk mengakhiri sesi dengan aman.
+5. **Solusi Kendala Umum:** Jika sesi berakhir otomatis, muat ulang halaman dan *login* ulang; jika unggahan gagal, pastikan ukuran dan format gambar sesuai ketentuan form.
 
-## Aksesibilitas Dasar
+### Ringkasan Bukti Keamanan & Pengujian
+* **Proteksi CSRF:** Form pembayaran pada `user/pembayaran.php` memverifikasi kecocokan `$_SESSION['csrf_token']`.
+* **Aksesibilitas & Performa UI:** Rasio kontras tombol submit ditingkatkan menjadi `4.5:1` (`#ffffff` / `#2563eb` di `public/css/styles.css`), atribut `alt=""` ditambahkan di `public/html/header.php`, gambar QR Code menggunakan `loading="lazy"`, dan `dashboard.js` dimuat dengan `defer`.
+* **Keamanan Server & Kebersihan Rilis:** `display_errors=Off` pada simulasi *production*, `.htaccess` memblokir akses `.env`/`.git`, serta `.env` dan `.venv/` dikecualikan dari rilis.
 
-Penerapan yang tersedia di halaman-halaman aplikasi meliputi:
+### Publikasi & Langkah Fallback Lokal
+* **URL Lokal / Fallback:** `http://localhost/pemweb-obe/` (Laragon 5, PHP 8.4).
+* Apabila koneksi internet atau layanan eksternal terganggu saat demonstrasi, jalankan Apache & MySQL di Laragon 5 dan pastikan database lokal telah di-*import* dari berkas `.sql` *development* yang aman.
 
-| Aspek | Implementasi |
-| --- | --- |
-| Bahasa dokumen | Halaman HTML utama menggunakan `<html lang="id">`. |
-| Gambar | Foto konten memiliki teks alternatif; ikon dekoratif disembunyikan dari teknologi bantu. |
-| Label form | Kontrol form diberi konteks melalui elemen `<label>` yang membungkus atau terkait dengan input. |
-| Tautan dan navigasi | Tautan menggunakan tujuan yang bermakna, misalnya menuju bagian kamar, pendaftaran, atau login. |
-| Keyboard | Beberapa elemen interaktif memiliki indikator `:focus-visible`. |
-| Status dinamis | Informasi ketersediaan kamar dan notifikasi portal menggunakan `aria-live="polite"` atau `role="status"`. |
+## 11. Kontributor (Individual)
+* **Muhammad Nur Alfian** (NPM: `2440304025`) — Pengembang *Full-Stack* & Dokumentasi Proyek (Program Studi Teknik Komputer, Universitas Borneo Tarakan).
 
-Form menggunakan semantik HTML seperti `required`, tipe input yang sesuai, dan label yang dapat dibaca teknologi bantu. Penerapan ARIA disesuaikan dengan kebutuhan komponen; `aria-required`, `aria-describedby`, dan pola tab ARIA tidak digunakan secara menyeluruh. Skip link dan kepatuhan WCAG belum diklaim sebagai hasil audit formal.
+## 12. Catatan Penggunaan AI
+Penggunaan alat bantu *Artificial Intelligence* (AI) selama proses pengembangan dan dokumentasi dicatat secara transparan beserta proses verifikasinya pada berkas **[AI_USAGE_LOG.md](./AI_USAGE_LOG.md)**.
 
-## Form dan Fungsi Aplikasi
-
-- **Pendaftaran sewa kamar:** calon penghuni membuat akun, memilih kamar yang tersedia, dan mengisi tanggal mulai menempati.
-- **Laporan kendala:** penghuni aktif dapat mengirim laporan mengenai masalah kost, memilih kategori dan urgensi, serta melampirkan foto.
-- **Portal penghuni dan admin:** menyediakan fungsi pengelolaan profil, pembayaran, kamar, penghuni, fasilitas, laporan, dan data terkait lainnya sesuai peran akun.
-
-## Integrasi Data dan REST API
-
-Aplikasi memakai API PHP dan database MySQL/MariaDB. Katalog kamar tidak mengambil data dari `data/vendor.json` atau JSONPlaceholder; data kamar berasal dari database melalui endpoint lokal.
-
-| Endpoint | Method | Respons utama | Deskripsi |
-| --- | :---: | --- | --- |
-| `/api/health.php` | `GET` | `200 OK`, `application/json` | Memeriksa bahwa endpoint backend dapat dijangkau. |
-| `/api/public-kamar.php` | `GET` | `200 OK`, `application/json` | Mengambil ringkasan serta kamar tersedia untuk katalog publik. Method selain `GET` menghasilkan `405 Method Not Allowed`; kegagalan database menghasilkan `500 Internal Server Error`. |
-| `/api/portal.php` | Sesuai aksi portal | JSON atau data gambar | API portal untuk operasi penghuni/admin dan penyajian gambar. Operasi memerlukan sesi serta otorisasi yang sesuai; beberapa perubahan juga memerlukan token CSRF. |
-
-Gunakan base URL sesuai lokasi instalasi, misalnya `http://localhost/pemweb-obe/api`. Endpoint `/api/alats.php` dan fitur rekomendasi mitra berbasis `vendor.json` tidak tersedia pada versi repository ini.
-
-## Struktur Aplikasi
-
-- `index.html`, `auth/`, `admin/`, `user/`: halaman publik, autentikasi, serta shell dan tab portal.
-- `api/`: endpoint PHP; `public-kamar.php` menyediakan katalog publik, sedangkan `portal.php` menangani operasi portal.
-- `config/database.php` dan `includes/`: bootstrap koneksi PDO dari `.env` menggunakan fungsi bawaan PHP serta helper backend bersama.
-- `database/schema.sql` dan `database/migrations/`: skema untuk instalasi baru dan perubahan bertahap pada database lama.
-- `css/`, `js/`, `gambar/`: aset antarmuka yang dipakai halaman publik dan portal.
-- `storage/`: direktori runtime untuk unggahan; subdirektori yang dipakai aplikasi harus tersedia dan dapat ditulis PHP.
-- `.env`: konfigurasi runtime yang dibuat secara lokal/server dan tidak dimasukkan ke Git.
-- `admin/portal.html` dan `user/portal.html` adalah shell portal; konten tab dimuat dari `admin/tabs/` atau `user/tabs/` oleh modul di `js/admin-portal/tabs/` atau `js/user-portal/tabs/`.
-
-Untuk menjalankan aplikasi, pertahankan file sumber, file `.env` lokal, database yang telah disiapkan, dan direktori unggahan. PHP memerlukan hak tulis hanya pada subdirektori unggahan di `storage/`. Terapkan pembatasan akses dan langkah deployment pada [database/README.md](database/README.md). Sebelum aplikasi dipublikasikan, pastikan informasi kamar, alamat, kontak pengelola, dan konfigurasi lokal sudah sesuai.
-
-# Definition of Done (DoD) - Proyek Web
-
-- [✓] Fitur utama berfungsi penuh (frontend, API, database, autentikasi/otorisasi) dan responsif
-- [✓] Sudah melalui code review/peer review dan isu prioritas sudah diperbaiki
-- [✓] Validasi input, penanganan error, dan kontrol keamanan dasar (seperti otorisasi & isolasi secret) sudah diterapkan
-- [✓] Memiliki bukti testing/regression check yang terdokumentasi
-- [✓] Dokumentasi relevan (README, API docs, user guide, konfigurasi environment) sudah diperbarui
-- [✓] Dapat dijalankan pada environment target (staging/production) serta fallback lokal Laragon 5 (PHP 8.4)
+## 13. Lisensi & Sumber Aset
+* Kode sumber proyek ini disusun untuk pemenuhan tugas mata kuliah Pemrograman Web (OBE) Program Studi Teknik Komputer, Universitas Borneo Tarakan (2026).
+* Aset ikon, ilustrasi QRIS simulasi, dan gaya tampilan menggunakan aset lokal bebas royalti serta CSS internal (`public/css/styles.css`).
