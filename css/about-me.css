@@ -1,0 +1,269 @@
+.public-about-view {
+    min-height: calc(100vh - 130px);
+    padding: 38px 20px 56px;
+}
+
+.about-shell {
+    display: grid;
+    width: min(100%, 1100px);
+    gap: 36px;
+    margin: 0 auto;
+}
+
+.about-profile-banner {
+    display: flex;
+    min-height: 180px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 36px;
+    border-radius: 16px;
+    color: #fff;
+    background: linear-gradient(112deg, #393578, #5955a6 72%, #716cc0);
+}
+
+.about-profile-banner .public-auth-eyebrow {
+    color: #e6e5f7;
+}
+
+.about-profile-banner h1 {
+    margin: 8px 0;
+    color: #fff;
+    font: 800 clamp(28px, 4vw, 44px)/1.15 'Manrope', 'Segoe UI', sans-serif;
+}
+
+.about-profile-banner p {
+    margin: 0;
+    color: #e6e5f7;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.about-section-heading {
+    margin-bottom: 20px;
+}
+
+.about-section-heading h2 {
+    margin: 5px 0 0;
+    color: #28273d;
+    font: 700 28px/1.35 'Manrope', 'Segoe UI', sans-serif;
+}
+
+.about-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 352px;
+    align-items: start;
+    gap: 24px;
+}
+
+.about-content-main,
+.about-content-aside {
+    display: grid;
+    min-width: 0;
+    gap: 16px;
+}
+
+.about-card {
+    padding: 22px 24px;
+}
+
+.about-card h3 {
+    margin: 0 0 12px;
+    color: #28273d;
+    font: 700 22px/1.4 'Manrope', 'Segoe UI', sans-serif;
+}
+
+.about-card h4 {
+    margin: 0;
+    color: #28273d;
+    font: 700 16px/1.4 'Manrope', 'Segoe UI', sans-serif;
+}
+
+.about-card p {
+    margin: 0;
+    color: #6b6c82;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.about-entry-list {
+    display: grid;
+    gap: 16px;
+}
+
+.about-entry {
+    display: grid;
+    gap: 6px;
+}
+
+.about-entry + .about-entry {
+    padding-top: 16px;
+    border-top: 1px solid #ececf3;
+}
+
+.about-entry-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.about-entry-subtitle {
+    color: #403d88 !important;
+}
+
+.about-badge {
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border-radius: 6px;
+    color: #403d88;
+    background: #efeffb;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.about-details {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+}
+
+.about-details > div {
+    display: grid;
+    gap: 4px;
+}
+
+.about-details > div + div {
+    padding-top: 12px;
+    border-top: 1px solid #ececf3;
+}
+
+.about-details dt {
+    color: #6b6c82;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.about-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: #28273d;
+    font-size: 15px;
+}
+
+.about-details a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.about-details a:hover {
+    color: #403d88;
+    text-decoration: underline;
+}
+
+.about-skill-group {
+    display: grid;
+    gap: 10px;
+}
+
+.about-skill-group + .about-skill-group {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #ececf3;
+}
+
+.about-skill-group h4 {
+    color: #6b6c82;
+    font: 700 12px/1.5 'DM Sans', 'Segoe UI', sans-serif;
+    letter-spacing: 0.04em;
+}
+
+.about-skill-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-skill-list li {
+    padding: 6px 10px;
+    border-radius: 7px;
+    color: #403d88;
+    background: #efeffb;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .about-content-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+        gap: 16px;
+    }
+
+    .about-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .public-about-view {
+        padding: 28px 16px 40px;
+    }
+
+    .about-shell {
+        gap: 26px;
+    }
+
+    .about-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-content-aside {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-content-aside .about-card:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+    .about-profile-banner {
+        min-height: 150px;
+        padding: 24px 20px;
+        border-radius: 12px;
+    }
+
+    .about-profile-banner p {
+        font-size: 14px;
+    }
+
+    .about-section-heading h2 {
+        font-size: 24px;
+    }
+
+    .about-card {
+        padding: 18px 16px;
+    }
+
+    .about-card h3 {
+        font-size: 19px;
+    }
+
+    .about-entry-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .about-content-aside {
+        grid-template-columns: 1fr;
+    }
+
+    .about-content-aside .about-card:first-child {
+        grid-column: auto;
+    }
+}

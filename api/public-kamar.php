@@ -46,9 +46,8 @@ try {
     $publicCondition = in_array('tampilkan_publik', $columns, true) ? 'tampilkan_publik = 1' : '1 = 1';
     $countStatement = $pdo->query(
         "SELECT COUNT(*) AS total_kamar,
-                SUM(CASE WHEN LOWER(TRIM(status_kamar)) = 'tersedia' THEN 1 ELSE 0 END) AS kamar_tersedia
-         FROM kamar
-         WHERE {$publicCondition}"
+                SUM(CASE WHEN LOWER(TRIM(status_kamar)) = 'tersedia' AND {$publicCondition} THEN 1 ELSE 0 END) AS kamar_tersedia
+         FROM kamar"
     );
     $summary = $countStatement->fetch() ?: ['total_kamar' => 0, 'kamar_tersedia' => 0];
 

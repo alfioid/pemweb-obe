@@ -15,12 +15,16 @@ import { escapeHtml } from './portal-runtime.js';
     };
     function setPublicView() {
         const hash = window.location.hash.replace(/^#/, '');
+        if (hash === 'about-me') {
+            window.location.replace('about-me.html');
+            return;
+        }
         const current = hash === 'register' ? 'register' : hash === 'login-admin' || hash === 'login-user' ? 'login' : 'home';
         document.querySelectorAll('[data-public-view]').forEach((view) => {
             view.hidden = view.dataset.publicView !== current;
         });
         document.querySelectorAll('.public-auth-tabs a').forEach((tab) => {
-            const active = tab.id === (hash === 'login-admin' ? 'login-admin-tab' : 'login-user-tab');
+            const active = current === 'login' && tab.id === (hash === 'login-admin' ? 'login-admin-tab' : 'login-user-tab');
             tab.classList.toggle('is-active', active);
             if (active) tab.setAttribute('aria-current', 'page');
             else tab.removeAttribute('aria-current');
@@ -58,7 +62,11 @@ import { escapeHtml } from './portal-runtime.js';
             registerErrorBox.textContent = registerError || '';
         }
         if (authError || registerError) window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
-        document.title = current === 'register' ? 'Daftar Penghuni | Alfian Kost' : current === 'login' ? `${admin ? 'Login Admin' : 'Login Penghuni'} | Alfian Kost` : 'Alfian Kost - Promosi Publik';
+        document.title = current === 'register'
+            ? 'Daftar Penghuni | Alfian Kost'
+            : current === 'login'
+                ? `${admin ? 'Login Admin' : 'Login Penghuni'} | Alfian Kost`
+                : 'Alfian Kost - Promosi Publik';
         if (current === 'register') loadRooms();
     }
 
